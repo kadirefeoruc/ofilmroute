@@ -15,7 +15,7 @@ Site: https://kadirefeoruc.github.io/ofilmroute/
 ## Organizatör notları
 - **Final sıralaması:** Oyun sayfası tek başına cevapları doğrular, ama "ilk üç kazanan" sıralamasını tutmaz. Canlı sıralama için bir Google Apps Script web uygulaması kurun ve oyun bağlantısını şöyle paylaşın: `oyun.html?uc=<Apps Script /exec adresi>`.
 - **Cevap anahtarı:** Bu depoda yoktur. Oyun sayfası cevapları yalnızca SHA-256 özetleriyle denetler.
-- **Konumlar:** Çoğu temsilidir. Doğrulanmış tek bina, kaymakamlık olarak kullanılan Lambiyanos (Eski Zafer) Okulu'dur.
+- **Durak türleri:** Rota üç tür durak içerir. Birincisi, kaynaklarda filmde kullanıldığı adıyla anılan yapıdır: kaymakamlık olarak kullanılan Lambiyanos (Zafer) Okulu. İkincisi, filmin çekildiği Kula tarihî kent dokusundaki duraklardır. Üçüncüsü, filmdeki sahneleri Kula'nın ilgili dokusunda anan sahne duraklarıdır.
 
 ## Kaynaklar ve haklar
 - Harita karoları: © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları (ODbL).

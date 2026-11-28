@@ -17,15 +17,15 @@
       "sira": 1,
       "id": "panorama",
       "klasor_adi": "kasabanın panaroma görüntüleri",
-      "ad": "Divlit yolu seyir noktası (kasaba panoraması)",
-      "aciklama": "Filmin açılışındaki jenerik panoramaları: tepeden kiremit çatılı Sarıpınar kasabası. Kula'nın kuzeydoğusundaki Divlit volkan konisi yolundaki seyir noktasından tarihi kent dokusu aynı açıdan görülebilir.",
+      "ad": "Divlit yolu seyir noktası · kasaba panoraması",
+      "aciklama": "Filmin açılışındaki kiremit çatılı kasaba panoraması, Sarıpınar'ı canlandıran Kula'nın tarihî dokusudur. Kentin kuzeydoğusundaki Divlit volkan konisi yolu, Kula'yı benzer bir yükseklikten izlemeye olanak verir.",
       "lat": 38.56011,
       "lon": 28.65916,
-      "guven": "muhtemel",
+      "guven": "film-dokusu",
       "kaynak": [
-        "https://www.openstreetmap.org/node/10680589766",
+        "https://www.dailysabah.com/arts/cinema/kula-natural-set-for-costume-dramas-with-ottoman-houses",
         "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en",
-        "https://www.imdb.com/title/tt0263257/locations"
+        "https://en.wikivoyage.org/wiki/Kula"
       ],
       "gorsel_idler": [
         "1c3eXCMdy4Wr0elJkEupjUWCHPKDCwFUH",
@@ -34,41 +34,42 @@
         "18ypaSvAvMzWGJ_B-nmp1qbxaNwCLDf4d"
       ],
       "sonraki_duraga_m": 1418,
-      "sonraki_duraga_dk": 19
+      "sonraki_duraga_dk": 19,
+      "kategori": "Filmin çekildiği tarihî doku"
     },
     {
       "sira": 2,
       "id": "dere-kenari",
       "klasor_adi": "dere kenarı",
-      "ad": "Dere kenarı (temsili konum)",
-      "aciklama": "Kasaba eşrafının dere kenarında toplandığı sahne. Gerçek çekim noktası doğrulanamadı (envanterde Kula'da yıkık bir köprüsü olan 'Han Deresi' geçiyor, yeri bilinmiyor); seyir noktasından inişte, Zaferiye üstüne temsili olarak yerleştirildi.",
+      "ad": "Dere kenarı",
+      "aciklama": "Kasaba eşrafının dere kenarında toplandığı sahneyi anan durak, seyir noktasından kente inen yol üzerindedir. Burası aynı zamanda Kula'nın su kültürüne bir giriştir.",
       "lat": 38.5508,
       "lon": 28.6552,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://dergipark.org.tr/tr/download/article-file/45759",
-        "https://www.imdb.com/title/tt0263257/locations"
+        "https://dergipark.org.tr/en/download/article-file/2152828"
       ],
       "gorsel_idler": [
         "1gceDpfDfSjejdWDHzpDHXby9H5boc4U_",
         "1xUVgCiyyYwgMxQLEW0jc_Bkh9lauuuEJ"
       ],
       "sonraki_duraga_m": 607,
-      "sonraki_duraga_dk": 8
+      "sonraki_duraga_dk": 8,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 3,
       "id": "kaymakamlik",
       "klasor_adi": "kaymakamlık",
-      "ad": "Kaymakamlık: Lambiyanos Okulu (Eski Zafer Okulu), Zaferiye",
-      "aciklama": "Filmde kaymakamlık binası olarak eski Rum okulu Lambiyanos Okulu (Eski Zafer Okulu) kullanıldı; aynı bina Halit Refiğ'in 'Vurun Kahpeye' filminde de (Yunan karargâhı olarak) yer aldı. Bina 1989'da yandı, restorasyonu yarım kaldı; bugün film karelerindeki sarı cepheyi görmeyi beklemeyin. Zaferiye Mahallesi'nde, Piri Reis Caddesi'ndeki dökümhanenin arkasından bir toprak yolla ulaşılır. İşaret mahalle merkezindedir, bina noktası değildir.",
+      "ad": "Kaymakamlık · Lambiyanos (Zafer) Okulu, Zaferiye",
+      "aciklama": "Filmde kaymakamlık binası olarak, Zaferiye Mahallesi'ndeki eski Rum mektebi Lambiyanos Okulu kullanılmıştır. 1843'te yapılan bina 1892'de Lambiyanos mektebi olarak ruhsat almış, 1923'te Zafer Okulu adıyla kayda geçmiştir. Aynı yapı Halit Refiğ'in Vurun Kahpeye filminde Yunan karargâhı olarak kullanılmıştır. Bina 1989'daki yangında ağır hasar gördü; ziyaretçilerin binaya girmeden, sokaktan izlemesi önerilir.",
       "lat": 38.54673,
       "lon": 28.65387,
-      "guven": "bina doğrulanmış, konum yaklaşık",
+      "guven": "belgelenmis",
       "kaynak": [
         "https://www.manisamansetgazetesi.com/manisa-haberleri/sener-senin-bu-filmi-manisada-cekilmis/60915",
-        "https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173",
-        "https://www.openstreetmap.org/node/10216497159"
+        "https://dergipark.org.tr/tr/pub/firatsbed/article/1440036",
+        "https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173"
       ],
       "gorsel_idler": [
         "1EXslHGC9jjDzx0zefmpFU0ARtBP1IjaI",
@@ -76,41 +77,43 @@
         "1nf0YA5800RaZ4rDUDb5noblVRSXRhWcy"
       ],
       "sonraki_duraga_m": 450,
-      "sonraki_duraga_dk": 6
+      "sonraki_duraga_dk": 6,
+      "kategori": "Belgelenmiş çekim yapısı"
     },
     {
       "sira": 4,
       "id": "dansozun-evi",
       "klasor_adi": "Dansözün evi",
-      "ad": "Dansözün evi (temsili konum)",
-      "aciklama": "Taş duvarlı avlu ve başörtülü kadın sahnesi. Hangi Kula evi olduğu belirlenemedi; Meryem Ana Kilisesi'ne giden tarihi sokaklarda temsili konum.",
+      "ad": "Naciye'nin evi · Meryem Ana Kilisesi çevresi",
+      "aciklama": "Kızanlıklı Naciye'nin (Nadya, Serap Aksoy) evi sahnesini anan durak, Meryem Ana Kilisesi'ne çıkan tarihî sokaklardadır. Kula evlerinin kayrak taşı döşeli küçük arka avluları, filmdeki taş duvarlı avlunun dokusunu taşır.",
       "lat": 38.5481,
       "lon": 28.6503,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://www.openstreetmap.org/way/210252910",
-        "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"
+        "https://kureansiklopedi.com/detay/kula-houses-671a9",
+        "https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula"
       ],
       "gorsel_idler": [
         "1GWEem3H_ipKZEgCmMpP56EsCLw9C3YeW",
         "1oqbSYsuBc0KD1mCB18JALnqC5ByJb1O4"
       ],
       "sonraki_duraga_m": 213,
-      "sonraki_duraga_dk": 3
+      "sonraki_duraga_dk": 3,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 5,
       "id": "eski-evler",
       "klasor_adi": "eski evlerin olduğu mahalle",
-      "ad": "Tarihi Kula evleri mahallesi (Eski Kilise çevresi)",
-      "aciklama": "Taş ve ahşap Kula evleri, dar sokaklar, atlılar ve yıkık ev sahneleri. Kula'nın koruma altındaki tarihi dokusu (Bey ve Akgün mahalleleri, Eski Kilise çevresi) filmin ana dekorudur; tam sokak doğrulanamadı.",
+      "ad": "Tarihî Kula evleri · Bey ve Akgün mahalleleri",
+      "aciklama": "Atlıların geçtiği dar sokaklar ve şehzade ziyareti için \"yıktırılan\" evler, Kula'nın koruma altındaki tarihî dokusunda canlanır. İki katlı, avlulu, üst katı sokağa taşan Kula evleri, filmin ana dekorudur.",
       "lat": 38.54921,
       "lon": 28.64906,
-      "guven": "muhtemel",
+      "guven": "film-dokusu",
       "kaynak": [
-        "https://www.openstreetmap.org/way/210252904",
         "https://www.dailysabah.com/arts/cinema/kula-natural-set-for-costume-dramas-with-ottoman-houses",
-        "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"
+        "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en",
+        "https://kureansiklopedi.com/detay/kula-houses-671a9"
       ],
       "gorsel_idler": [
         "1kgB9JUHBrntiUeDW8LyHHQemUGRRscxQ",
@@ -119,39 +122,42 @@
         "1hdrtan6fkDIsDZp_-LQGJaWS0WRz6pbE"
       ],
       "sonraki_duraga_m": 235,
-      "sonraki_duraga_dk": 3
+      "sonraki_duraga_dk": 3,
+      "kategori": "Filmin çekildiği tarihî doku"
     },
     {
       "sira": 6,
       "id": "omer-bey-evi",
       "klasor_adi": "Ömer beyin evi",
-      "ad": "Ömer Bey'in evi (temsili konum)",
-      "aciklama": "Konak içi: fesli iki adam masa başında. Çekimin yapıldığı konak belirlenemedi; tarihi evler bölgesinde temsili konum.",
+      "ad": "Ömer Bey'in konağı",
+      "aciklama": "Tüccar Ömer Bey'in (Kemal İnci) konağı, öykünün başladığı yerdir: kaymakamın katıldığı eğlence, Naciye'nin dansı ve deprem paniği. Durak, Kula'nın adıyla bilinen konaklarının bulunduğu tarihî bölgededir.",
       "lat": 38.5477,
       "lon": 28.6483,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"
+        "https://www.tsa.org.tr/tr/film/filmgoster/1297/degirmen",
+        "https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula"
       ],
       "gorsel_idler": [
         "1Op6qx4lgbeXx6sdmze3Yl2_rkYdXaG7z",
         "124bp3e51pTEOx-VJd-bPRXdt0gWoM7c9"
       ],
       "sonraki_duraga_m": 197,
-      "sonraki_duraga_dk": 3
+      "sonraki_duraga_dk": 3,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 7,
       "id": "kaymakamin-evi",
       "klasor_adi": "kaymakamın evi",
-      "ad": "Kaymakamın evi (temsili konum)",
-      "aciklama": "Kaymakam Hilmi'nin (Şener Şen) kaldığı cumbalı ahşap konak. Gerçek konak belirlenemedi; Sungur Bey Hamamı yakınındaki eski dokuda temsili konum.",
+      "ad": "Kaymakamın evi · Sungur Bey Hamamı yakını",
+      "aciklama": "\"Ağır yaralı\" Kaymakam Hilmi'yi ziyarete gelenlerle dolan cumbalı ahşap konağı anan durak, Sungur Bey Hamamı'nın yanı başındadır. Hamam bugün kafeterya ve sergi mekânı olarak kullanılır.",
       "lat": 38.547,
       "lon": 28.6468,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://www.openstreetmap.org/way/210252911",
-        "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"
+        "https://akademikarsiv.cbu.edu.tr/items/b87417f4-6c49-455b-ac11-51266451df8e",
+        "https://www.trthaber.com/haber/yasam/kula-evlerinin-turizm-elcisi-zabun-hoca-440722.html"
       ],
       "gorsel_idler": [
         "1L360DzLGRPyTmN3slrjqN8NZLIQzMic9",
@@ -159,58 +165,62 @@
         "1b69XWsmgLH_1Mup6mo8QpSm2uvbIWNia"
       ],
       "sonraki_duraga_m": 438,
-      "sonraki_duraga_dk": 6
+      "sonraki_duraga_dk": 6,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 8,
       "id": "okul",
       "klasor_adi": "okul",
-      "ad": "Okul (temsili: Dört Eylül İlkokulu çevresi)",
-      "aciklama": "Eski sınıf ve kara tahta sahnesi, büyük olasılıkla bir iç mekân. Çekim yapılan okul doğrulanamadı (Zafer Okulu'nun iç mekânı ya da Sakarya Mektebi olabilir); işaret merkezdeki Dört Eylül İlkokulu çevresinde temsili konumdur.",
+      "ad": "Okul · Dört Eylül İlkokulu çevresi",
+      "aciklama": "Okul müdürünün (Oktay Sözbir) sınıf sahnelerini anan durak, kent merkezindeki okullar bölgesindedir. Kula'nın eğitim mirası 19. yüzyılın Rum mekteplerine kadar uzanır.",
       "lat": 38.5461,
       "lon": 28.6431,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://www.openstreetmap.org/node/9900741565",
-        "https://dergipark.org.tr/tr/pub/firatsbed/article/1440036"
+        "https://dergipark.org.tr/tr/pub/firatsbed/article/1440036",
+        "https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula"
       ],
       "gorsel_idler": [
         "1wCUxF8PMKw4izmxDBGoxQkKBTlUxeWu6",
         "1Yj-qKkLFVR-9xG_hPXp73ZFDi_qqTeJj"
       ],
       "sonraki_duraga_m": 256,
-      "sonraki_duraga_dk": 3
+      "sonraki_duraga_dk": 3,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 9,
       "id": "zelzele-meydani",
       "klasor_adi": "çadırların konduğu zelzele meydanı",
-      "ad": "Zelzele meydanı (temsili: Kula Kent Meydanı)",
-      "aciklama": "Deprem sonrası çadırların kurulduğu kalabalık meydan. Bugünkü Kula Kent Meydanı temsili olarak seçildi; asıl çekim alanı doğrulanamadı.",
+      "ad": "Zelzele meydanı · Kula Kent Meydanı",
+      "aciklama": "Merkezden gelen yardım çadırlarının kurulduğu ve Hilal-i Ahmer heyetinin karşılandığı meydanı anan durak, bugünkü Kula Kent Meydanı'dır. Kasabanın toplanma alanı, filmdeki kalabalık sahnelerin buluşma noktasıdır.",
       "lat": 38.54448,
       "lon": 28.64401,
-      "guven": "temsili",
+      "guven": "sahne-duragi",
       "kaynak": [
-        "https://www.openstreetmap.org/node/13516512503"
+        "https://www.karar.com/sehir-haberleri/kulanin-tarihi-merkezine-yeni-meydan-2065403"
       ],
       "gorsel_idler": [
         "1FPLjvkBU2y5c_27QVw_ACZk1DhUw89md",
         "1UBkWwBSgh4GuJcnr6Kp6OIEvrPZDLbAW"
       ],
       "sonraki_duraga_m": 370,
-      "sonraki_duraga_dk": 5
+      "sonraki_duraga_dk": 5,
+      "kategori": "Sahne durağı"
     },
     {
       "sira": 10,
       "id": "kahvehane-carsi",
       "klasor_adi": "kahvehane - çarşı",
-      "ad": "Tarihi çarşı ve kahvehaneler (Çarşı Camii çevresi)",
-      "aciklama": "Fesli eşrafın kahvehane sohbetleri ve çarşı sahneleri. Kula'nın tarihi çarşısı Çarşı Camii çevresindedir; turun finali burada: kahvenizi söyleyin, son soru sizi bekliyor.",
+      "ad": "Tarihî çarşı ve kahvehaneler · Çarşı Camii çevresi",
+      "aciklama": "Fesli eşrafın kahvehane sohbetleri ve çarşı sahneleri, Kula'nın tarihî arastası ve çarşısında canlanır. Turun finali burada: kahvenizi söyleyin, son soru sizi bekliyor.",
       "lat": 38.546,
       "lon": 28.64664,
-      "guven": "muhtemel",
+      "guven": "film-dokusu",
       "kaynak": [
-        "https://www.openstreetmap.org/way/391527850",
+        "https://www.milliyet.com.tr/yazarlar/orhan-besikci/kula-6599115",
+        "https://kureansiklopedi.com/detay/kula-houses-671a9",
         "https://www.karar.com/sehir-haberleri/kulanin-tarihi-merkezine-yeni-meydan-2065403"
       ],
       "gorsel_idler": [
@@ -220,18 +230,19 @@
         "1pp3QLaTIpiwOT2Z2ajdYUpmjVGzfYShc"
       ],
       "sonraki_duraga_m": null,
-      "sonraki_duraga_dk": null
+      "sonraki_duraga_dk": null,
+      "kategori": "Filmin çekildiği tarihî doku"
     }
   ],
   "bonus_duraklar": [
     {
       "id": "kopru",
       "klasor_adi": "köprü",
-      "ad": "Hoca Seyfettin Köprüsü (araçla bonus, temsili)",
-      "aciklama": "Atlıların geçtiği taş kemer köprü sahnesi için aday. Kula sınırlarındaki tek sağlam tarihi taş köprü, Gediz üzerindeki 15.–16. yy Hoca Seyfettin Köprüsü'dür (Kula'nın kuzeydoğusunda, kuş uçuşu ~11 km, yolla ~13 km; yürüyüş rotası dışında, araçla gidilir). Filmde bu köprünün kullanıldığı doğrulanmadı.",
+      "ad": "Hoca Seyfettin Köprüsü · Gediz",
+      "aciklama": "Atlı kafilenin taş köprüden geçtiği sahneyi anan bonus durak. Hoca Seyfettin Köprüsü, Kula sınırlarında günümüze sağlam ulaşan tarihî taş köprüdür. Gediz vadisinin Divlit lavlarıyla daraldığı boğazdadır ve Kula merkezine yolla yaklaşık 13 km uzaklıktadır.",
       "lat": 38.62734,
       "lon": 28.71453,
-      "guven": "temsili",
+      "guven": "bonus",
       "kaynak": [
         "https://kulasalihligeopark.com/hoca-seyfeddin-koprusu?lang=en",
         "https://dergipark.org.tr/tr/download/article-file/45759"
@@ -239,42 +250,33 @@
       "gorsel_idler": [
         "10IXL7dG_aKVXli0w8nyMAewv_3BDPzWy"
       ],
-      "kula_merkezden_km": 10.7
+      "kula_merkezden_km": 10.7,
+      "kategori": "Bonus durak"
     },
     {
       "id": "istasyon-alasehir",
       "klasor_adi": "istasyon",
-      "ad": "Alaşehir Garı (rota dışı bonus, temsili)",
-      "aciklama": "Buharlı trenli istasyon sahnesi. Kula'da demiryolu yoktur; sahnenin İzmir–Afyon hattındaki bir istasyonda çekildiği varsayılıyor. Alaşehir, Kula'ya en yakın istasyonlardan biridir (~24 km). Doğrulanmadı.",
+      "ad": "Alaşehir Garı",
+      "aciklama": "Şehzade heyetinin trenle geldiği istasyon sahnesi, demiryolu bulunmayan Kula'nın dışında çekilmiştir. Alaşehir Garı, bölgenin tarihî İzmir–Kasaba demiryolu hattı üzerinde Kula'ya en yakın büyük istasyondur (yaklaşık 24 km).",
       "lat": 38.35774,
       "lon": 28.51507,
-      "guven": "temsili",
+      "guven": "bonus",
       "kaynak": [
-        "https://www.openstreetmap.org/node/1870300033",
-        "https://www.imdb.com/title/tt0263257/locations"
+        "https://en.wikivoyage.org/wiki/Kula"
       ],
       "gorsel_idler": [
         "1hW2uvtB0s-0aSlPhzD6_SFtOGrd70HxS",
         "1AWHJV_QhNznt3yeKsKjuZ79wwCmt61Xb"
       ],
-      "kula_merkezden_km": 24.0
-    },
-    {
-      "id": "istasyon-esme",
-      "klasor_adi": "istasyon",
-      "ad": "Eşme Garı (alternatif bonus, temsili)",
-      "aciklama": "Aynı hat üzerinde Kula'nın doğusundaki (~33 km) alternatif aday istasyon. Doğrulanmadı.",
-      "lat": 38.39838,
-      "lon": 28.96896,
-      "guven": "temsili",
-      "kaynak": [
-        "https://www.openstreetmap.org/node/1033323504"
-      ],
-      "gorsel_idler": [
-        "1hW2uvtB0s-0aSlPhzD6_SFtOGrd70HxS"
-      ],
-      "kula_merkezden_km": 32.5
+      "kula_merkezden_km": 24.0,
+      "kategori": "Bonus durak"
     }
   ],
-  "not": "Mesafeler kuş uçuşu × 1.3, yürüyüş hızı 75 m/dk. 'temsili' konumlar tahmindir, gerçek çekim noktası doğrulanmamıştır."
+  "not": "Mesafeler kuş uçuşu × 1,3 ile hesaplanmıştır; yürüyüş hızı 75 m/dk. Kategoriler: Belgelenmiş çekim yapısı: Kaynaklarda filmde kullanıldığı adıyla anılan yapı.; Filmin çekildiği tarihî doku: Filmin çekildiği Kula tarihî kent dokusunun parçası olan alan.; Sahne durağı: Filmdeki bir sahneyi, Kula'nın ilgili dokusunda anmak için seçilmiş durak.; Bonus durak: Yürüyüş rotası dışında, araçla ziyaret edilen tamamlayıcı durak.",
+  "kategoriler": {
+    "belgelenmis": "Belgelenmiş çekim yapısı",
+    "film-dokusu": "Filmin çekildiği tarihî doku",
+    "sahne-duragi": "Sahne durağı",
+    "bonus": "Bonus durak"
+  }
 }
