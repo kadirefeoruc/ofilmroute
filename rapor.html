@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Değirmen Film Raporu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f3ec; --surface: #fffdf9; --surface-2: #f0e9dd; --text: #2a2521; --muted: #6c6258;
+  --line: #e2d8c9; --accent: #a4472b; --accent-soft: #f4dfd5; --basalt: #3b3a3d;
+  --ok: #2f6f4e; --ok-bg: #dcefe3; --mid: #8a5a00; --mid-bg: #f8eac8; --low: #8c3b3b; --low-bg: #f6dcdc;
+  --shadow: 0 1px 2px rgba(40,30,20,.06), 0 4px 16px rgba(40,30,20,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a1c; --surface: #242326; --surface-2: #2d2b2f; --text: #ece6dd; --muted: #a79d92;
+    --line: #3a373b; --accent: #e08a68; --accent-soft: #3d2a23; --basalt: #d9d3cb;
+    --ok: #8fd3ad; --ok-bg: #1f3a2c; --mid: #f0c56b; --mid-bg: #3b3019; --low: #f1a0a0; --low-bg: #3d2224;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1a1c; --surface: #242326; --surface-2: #2d2b2f; --text: #ece6dd; --muted: #a79d92;
+  --line: #3a373b; --accent: #e08a68; --accent-soft: #3d2a23; --basalt: #d9d3cb;
+  --ok: #8fd3ad; --ok-bg: #1f3a2c; --mid: #f0c56b; --mid-bg: #3b3019; --low: #f1a0a0; --low-bg: #3d2224;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: hidden; }
+a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero { padding: 48px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 52px); }
+h1 span { color: var(--accent); }
+.lede { font-size: 18px; color: var(--muted); max-width: 70ch; margin: 12px 0 0; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+nav.toc a { font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); background: var(--surface); }
+section { margin: 40px 0; }
+h2 { font-size: 28px; margin-bottom: 16px; }
+h2 small { font-family: Inter, sans-serif; font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+.summary ul { margin: 0; padding-left: 20px; }
+.summary li { margin: 6px 0; }
+.alert { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; margin-top: 16px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+.kunye th { width: 32%; color: var(--muted); font-weight: 500; }
+.srcs { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.src { font-size: 12px; white-space: nowrap; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); text-decoration: none; }
+.muted { color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.panel h3 { font-size: 20px; margin-bottom: 8px; }
+.cast { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+.cast li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.actor { font-weight: 600; }
+.role { color: var(--muted); font-size: 14px; }
+ol.plot { list-style: none; padding: 0; margin: 0; }
+ol.plot li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+ol.plot p { margin: 0; }
+.num { flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--basalt); color: var(--bg); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.where { font-size: 13px; color: var(--muted); }
+td.kw { font-weight: 600; color: var(--accent); white-space: nowrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); background: var(--surface-2); min-height: 120px; }
+.thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.card-body { padding: 14px 16px 16px; }
+.card-body p { margin: 8px 0; font-size: 15px; }
+.folder { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px !important; }
+.card h3 { font-size: 19px; margin-bottom: 8px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.mid { background: var(--mid-bg); color: var(--mid); }
+.badge.low { background: var(--low-bg); color: var(--low); }
+.coord { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px !important; }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+ul.facts { padding-left: 18px; margin: 8px 0 0; font-size: 14px; }
+ul.facts li { margin: 6px 0; }
+.heritage { columns: 2 340px; column-gap: 28px; padding-left: 18px; margin: 0; }
+.heritage li { break-inside: avoid; margin: 0 0 10px; }
+.unknown li { margin: 6px 0; }
+.refs { font-size: 13px; padding-left: 18px; }
+.refs li { margin: 4px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; font-size: 13px; color: var(--muted); align-items: center; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Film araştırma raporu · Kula, Manisa</p>
+  <h1>Değirmen <span>(1986)</span></h1>
+  <p class="lede">Atıf Yılmaz'ın Reşat Nuri Güntekin uyarlaması, Şener Şen'in Kaymakam Hilmi'si ve filmde 1914'ün Sarıpınar kasabasını canlandıran Kula.</p>
+  <nav class="toc">
+    <a href="#ozet">Özet</a><a href="#kunye">Künye</a><a href="#eser">Kaynak eser</a><a href="#orgu">Olay örgüsü</a>
+    <a href="#karakter">Karakterler</a><a href="#kelime">Anahtar kelimeler</a><a href="#mekan">Çekim mekânları</a>
+    <a href="#miras">Kula'nın mirası</a><a href="#bilinmeyen">Bilinmeyenler</a><a href="#kaynakca">Kaynakça</a>
+  </nav>
+</header>
+
+<section id="ozet">
+  <div class="summary">
+    <ul>
+      <li><strong>Kaynak eser düzeltmesi:</strong> Film, Sabahattin Ali'nin değil, <strong>Reşat Nuri Güntekin'in 1944 tarihli <em>Değirmen</em> romanından</strong> uyarlandı.</li>
+      <li>Yönetmen Atıf Yılmaz, senaryo Barış Pirhasan, yapımcı Cengiz Ergun, görüntü yönetmeni Orhan Oğuz, müzik Arif Erkin.</li>
+      <li>Şener Şen <strong>Kaymakam Hilmi</strong>, Serap Aksoy <strong>Naciye/Nadya</strong>, Kemal İnci <strong>Tüccar Ömer Bey</strong> rolünde.</li>
+      <li>Konu: Sarıpınar'da (1914) olan hafif bir zelzele telgrafla büyütülür; yardım yağar, sonunda bir şehzade ziyareti için sahte bir deprem manzarası kurulur.</li>
+      <li>Kula'da çekildi. Doğrulanmış tek bina: kaymakamlık olarak kullanılan <strong>Lambiyanos Okulu (Eski Zafer Okulu)</strong>, Zaferiye Mahallesi.</li>
+      <li>Ödül kaydı bulunamadı. 1986 Altın Portakal listesinde film yok.</li>
+    </ul>
+    <p class="alert">Bu rapor filmin kendisi izlenmeden, yazılı kaynaklara dayanarak hazırlandı. Sahne sırası roman ve film özetlerinden yeniden kuruldu; emin olunmayan her şey işaretlendi.</p>
+  </div>
+</section>
+
+<section id="kunye">
+  <h2>Künye</h2>
+  <div class="table-wrap"><table class="kunye"><tr><th>Yıl / vizyon</th><td>25 Ekim 1986 (tr.wikipedia, Plex); MovieMeter 4 Şubat 1986, TCM/AllMovie 1987 veriyor – çelişkili</td></tr><tr><th>Yönetmen</th><td>Atıf Yılmaz</td></tr><tr><th>Senaryo</th><td>Barış Pirhasan</td></tr><tr><th>Uyarlama</th><td>Reşat Nuri Güntekin, &#x27;Değirmen&#x27; (roman, 1944)</td></tr><tr><th>Yapımcı</th><td>Cengiz Ergun (uygulayıcı yapımcı: Sadık Deveci)</td></tr><tr><th>Yapım şirketi</th><td>Odak Film (Sinematürk; film hazırlık: Fono Film). tr.wikipedia yapım için &#x27;Trafik Film&#x27;, dağıtım için &#x27;Odak Film&#x27; yazıyor – çelişkili</td></tr><tr><th>Görüntü yönetmeni</th><td>Orhan Oğuz</td></tr><tr><th>Müzik</th><td>Arif Erkin</td></tr><tr><th>Kurgu</th><td>Mevlüt Koçak</td></tr><tr><th>Sanat yönetmeni</th><td>Metin Deniz (Sinematürk); TMDB &#x27;Mete Yılmaz – Art Department&#x27; yazıyor</td></tr><tr><th>Süre</th><td>95 dk (tr.wikipedia) / 98 dk (Sinematürk) / 99 dk (Plex) – kaynaklar farklı</td></tr><tr><th>Tür</th><td>Komedi, politik, tarihî; renkli, 35 mm</td></tr><tr><th>Çekim yeri</th><td>Kula, Manisa (IMDb, Daily Sabah, yerel basın)</td></tr><tr><th>Olayın geçtiği yer</th><td>Sarıpınar adlı kurgusal kasaba, 1914 (filmde Trakya kasabası gibi sunulur)</td></tr><tr><th>Ödüller</th><td>Doğrulanamadı. 23. Antalya Altın Portakal (22–28 Ekim 1986) ödül listesinde &#x27;Değirmen&#x27; yok; Atıf Yılmaz o yıl &#x27;Aaahh Belinda&#x27; ile En İyi Yönetmen ödülü aldı. Şener Şen&#x27;in Altın Portakal En İyi Erkek Oyuncu ödülü &#x27;Muhsin Bey&#x27; içindir. Değirmen&#x27;e ait ödül kaydı bulunamadı.</td></tr></table></div>
+  <p class="srcs">Kaynaklar: <a class="src" href="https://tr.wikipedia.org/wiki/Değirmen_(film)" target="_blank" rel="noopener">tr.wikipedia.org</a> · <a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a> · <a class="src" href="https://watch.plex.tv/movie/the-windmill" target="_blank" rel="noopener">watch.plex.tv</a> · <a class="src" href="https://www.themoviedb.org/movie/232326" target="_blank" rel="noopener">themoviedb.org</a> · <a class="src" href="https://www.imdb.com/title/tt0263257" target="_blank" rel="noopener">imdb.com</a> · <a class="src" href="https://tr.wikipedia.org/wiki/23._Antalya_Altın_Portakal_Film_Festivali" target="_blank" rel="noopener">tr.wikipedia.org</a></p>
+</section>
+
+<section id="eser">
+  <h2>Kaynak eser</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Reşat Nuri Güntekin – <em>Değirmen</em> (1944)</h3>
+      <p>Birinci Dünya Savaşı öncesi (1914), Sarıpınar kasabasında kendi hâlinde bir kaymakam olan Halil Hilmi Efendi, eşraftan Ömer Bey&#x27;in evindeki, Kızanlıklı Naciye&#x27;nin de bulunduğu davete ilk kez katılır. O gün hafif bir zelzele olur; yalnızca Ömer Bey&#x27;in evi hasar görür, kaymakam da yaralanır. İstanbul&#x27;a büyük hasar ve kaymakamın ağır yaralı olduğu haberi telgrafla gider; haber kıtlığı çeken başkent olayı büyütür, kasabaya para, erzak ve çadır yardımı yağar. Yardım halka ulaşmayınca halk kaymakamlığa yürür; Jandarma Kumandanı Niyazi Efendi havaya ateş ederek kalabalığı dağıtır. Şehzade Şemsettin Efendi Alman ve İngiliz gazetecilerle kasabayı gezmeye gelecek olunca, Deli Mühendis Kazım&#x27;ın önerisiyle sahte bir deprem manzarası kurulur: güzergâhtaki evler yıktırılır, köylülere sahte sargı sarılır. Sonunda kaymakama &#x27;görev aşkı&#x27; için nişan verilir.</p>
+      <p class="muted"><strong>Romandaki karakterler:</strong> Kaymakam Halil Hilmi Efendi, Ömer Bey, Kızanlıklı Naciye, Jandarma Hurşit, Jandarma Kumandanı İştipli Niyazi Efendi, Müderris Hacı Fikri Efendi, Muallim Ahmet Masum, Deli Mühendis Kazım, Mutasarrıf Hamit Bey, Vali, Şehzade Şemsettin Efendi, gazete muhabiri ve belediye başkâtibi Rıfat, Eczacı Ohannes</p>
+      <p class="srcs"><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></p>
+    </div>
+    <div class="panel">
+      <h3>Film ile roman arasındaki farklar</h3>
+      <ul class="facts"><li>Romanda Kaymakam &#x27;Halil Hilmi Efendi&#x27;; filmde &#x27;Kaymakam Hilmi&#x27;. Naciye filmde &#x27;Naciye/Nadya&#x27; (Bulgar kökenli) olarak geçer. <a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></li><li>tr.wikipedia film özeti, zelzele yanılgısını dansözün eğlencede hızlı dans etmesine bağlıyor; romanda ve Plex özetinde gerçek ama hafif bir zelzele var. Filmdeki kesin sahne doğrulanamadı. <a class="src" href="https://tr.wikipedia.org/wiki/Değirmen_(film)" target="_blank" rel="noopener">tr.wikipedia.org</a></li><li>Filmde olay &#x27;bağevi eğlencesi&#x27;nde geçer (Sinematürk özeti); romanda Ömer Bey&#x27;in evindeki davet. <a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></li><li>Filmde romanda olmayan/ismi değişmiş roller var: Kaymakam Eşref, Saray Nazırı, Hilal-i Ahmer Heyet Reisi, Evkaf Müdürü. Romandaki Jandarma Kumandanı Niyazi Efendi filmde &#x27;Kumandan&#x27; olarak geçer. <a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></li><li>Hacettepe makalesine göre kahvehanelere jurnalci yerleştirme meselesi ne romanda ne filmde işlenir (ikisinin ortak yanı). <a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></li></ul>
+      <h3 style="margin-top:16px">Karıştırılmaması gereken eser</h3>
+      <p>Sabahattin Ali, <em>Değirmen</em> (1935): Sabahattin Ali&#x27;nin ilk öykü kitabı; 1927–1934 arasında yazılmış 16 öyküden oluşur ve adını ilk öyküden alır. Filmle ilgisi yoktur; filmin kaynağı değildir. <a class="src" href="https://1000kitap.com/kitap/degirmen--204011" target="_blank" rel="noopener">1000kitap.com</a></p>
+      <p class="muted"><strong>Başlığın anlamı:</strong> Doğrulanamadı. &#x27;Değirmen&#x27; adının romandaki karşılığı (mecaz mı, somut bir değirmen mi) okunan kaynaklarda açıklanmıyor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="orgu">
+  <h2>Olay örgüsü <small>yeniden kurulmuş sıra</small></h2>
+  <ol class="plot"><li><span class="num">1</span><div><p>Jenerik: tepeden kiremit çatılı kasaba (Sarıpınar = Kula) panoraması. 1914, Osmanlı&#x27;nın son yılları.</p><span class="where">Mekân: kasabanın panaroma görüntüleri</span></div></li><li><span class="num">2</span><div><p>Kendi hâlinde, işine bağlı Kaymakam Hilmi&#x27;nin kasabadaki gündelik düzeni; kaymakamlık dairesi, kâtipler, yaver Hurşit.</p><span class="where">Mekân: kaymakamlık</span></div></li><li><span class="num">3</span><div><p>Kasaba eşrafı kahvehanede toplanır; dedikodu, siyaset ve Kızanlıklı Naciye/Nadya meselesi konuşulur. Kahvehane romanda da bilgi ağının merkezidir.</p><span class="where">Mekân: kahvehane - çarşı</span></div></li><li><span class="num">4</span><div><p>Nadya&#x27;nın eğlencelere katılması sorun olur; kaymakam onu kasabadan uzaklaştırmak ister (Sinematürk özeti).</p><span class="where">Mekân: Dansözün evi</span></div></li><li><span class="num">5</span><div><p>Tüccar Ömer Bey&#x27;in evinde / bağevinde eğlence; kaymakam ilk kez böyle bir davete katılır. Hafif bir sarsıntı (zelzele) olur; yalnız Ömer Bey&#x27;in evi hasar görür, kaymakam hafifçe yaralanır.</p><span class="where">Mekân: Ömer beyin evi</span></div></li><li><span class="num">6</span><div><p>Telgrafla İstanbul&#x27;a abartılı haber gider: kasaba harap, kaymakam ağır yaralı. Haber başkentte ve yabancı basında büyür.</p><span class="where">Mekân: kaymakamlık</span></div></li><li><span class="num">7</span><div><p>Kaymakam evinde yaralı/istirahatte; ziyaretçi akını. (Romanda kahve yetmeyince koruk şerbeti ikram edilir.)</p><span class="where">Mekân: kaymakamın evi (kök klasör, 3 dosya)</span></div></li><li><span class="num">8</span><div><p>Merkezden para, erzak ve çadır yardımı gelir; zelzele meydanına çadırlar kurulur, Hilal-i Ahmer heyeti gelir.</p><span class="where">Mekân: çadırların konduğu zelzele meydanı</span></div></li><li><span class="num">9</span><div><p>Yardım halka ulaşmaz; halk kaymakamlığa yürür, kumandan silahla kalabalığı dağıtır (romandaki olay).</p><span class="where">Mekân: kaymakamlık</span></div></li><li><span class="num">10</span><div><p>Şehzade Şemsettin, saray nazırı ve yabancı gazetecilerle kasabayı ziyarete gelir; heyetin karşılanması.</p><span class="where">Mekân: istasyon</span></div></li><li><span class="num">11</span><div><p>Sahte deprem manzarası: güzergâhtaki evler yıktırılır, köylülere sahte sargı sarılır; heyet yıkık mahallede gezdirilir.</p><span class="where">Mekân: eski evlerin olduğu mahalle</span></div></li><li><span class="num">12</span><div><p>Atlı heyet/kafile kasabaya giriş-çıkışta taş köprüden geçer.</p><span class="where">Mekân: köprü (kök, 1 dosya)</span></div></li><li><span class="num">13</span><div><p>Dere kenarında eşraf ve halk toplanır (karşılama/piknik ya da tören sahnesi – içerik doğrulanamadı).</p><span class="where">Mekân: dere kenarı (kök, 2 dosya)</span></div></li><li><span class="num">14</span><div><p>Okul sahnesi: okul müdürü ve öğrenciler (muhtemelen heyet ziyareti ya da çocukların törene hazırlanması – içerik doğrulanamadı).</p><span class="where">Mekân: okul</span></div></li><li><span class="num">15</span><div><p>Final: kaymakama &#x27;görev aşkı&#x27; için nişan verilir (romandaki son).</p><span class="where">Mekân: kaymakamlık</span></div></li></ol>
+  <p class="srcs">Sahne sırası romanın özetine (Cengiz 2020) ve film özetlerine (Sinematürk, Plex, tr.wikipedia) dayanarak yeniden kurulmuştur; filmin kendisi izlenmedi. Sahne 10–14&#x27;ün filmdeki tam içeriği ve sırası doğrulanamadı; mekân eşleştirmesi Drive klasör adlarına göredir.</p>
+</section>
+
+<section id="karakter">
+  <h2>Karakterler ve oyuncular</h2>
+  <ul class="cast"><li><span class="actor">Şener Şen</span><span class="role">Kaymakam (Halil) Hilmi</span></li><li><span class="actor">Serap Aksoy</span><span class="role">Naciye / Nadya (Kızanlıklı Naciye; dansöz/eğlence kadını)</span></li><li><span class="actor">Ali Erkazan</span><span class="role">Jandarma/Yaver Hurşit</span></li><li><span class="actor">Orhan Çağman</span><span class="role">Doktor</span></li><li><span class="actor">Levend Yılmaz</span><span class="role">Eczacı</span></li><li><span class="actor">Dursun Ali Sarıoğlu</span><span class="role">Kumandan</span></li><li><span class="actor">Oktay Sözbir</span><span class="role">Okul müdürü</span></li><li><span class="actor">Taner Barlas</span><span class="role">Mutasarrıf</span></li><li><span class="actor">Kemal İnci</span><span class="role">Tüccar Ömer Bey</span></li><li><span class="actor">Necdet Yakın</span><span class="role">Evkaf Müdürü</span></li><li><span class="actor">Orhan Erçin</span><span class="role">Belediye Başkanı</span></li><li><span class="actor">Erol Durak</span><span class="role">Kaymakam Eşref</span></li><li><span class="actor">Ekrem Dümer</span><span class="role">Saray Nazırı</span></li><li><span class="actor">Uluer Süer</span><span class="role">Şehzade Şemsettin (seslendirme: Sadettin Erbil)</span></li><li><span class="actor">Cihat Tamer</span><span class="role">Vali</span></li><li><span class="actor">Niyazi Er</span><span class="role">İmam</span></li><li><span class="actor">Leyla Özalp</span><span class="role">Kaymakam Hilmi&#x27;nin eşi</span></li><li><span class="actor">Server Mutlu</span><span class="role">Muhtar</span></li><li><span class="actor">Nuri Tuğ</span><span class="role">Hilal-i Ahmer Heyet Reisi</span></li><li><span class="actor">Ehat Alinçe</span><span class="role">Kaymakamlık Kâtibi</span></li><li><span class="actor">Erdal Dinçer</span><span class="role">Tabur İmamı</span></li><li><span class="actor">Ali Kudret Çetin</span><span class="role">Belediye Kâtibi</span></li><li><span class="actor">Ayşe Yılmaz</span><span class="role">Ayşe</span></li></ul>
+  <p class="srcs">Rol adları: <a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a> <a class="src" href="https://www.themoviedb.org/movie/232326" target="_blank" rel="noopener">themoviedb.org</a></p>
+</section>
+
+<section id="kelime">
+  <h2>Anahtar kelimeler <small>hazine avı için</small></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Kelime</th><th>Bağlam</th><th>Doğrulama</th><th>Kaynak</th></tr><tr><td class="kw">zelzele</td><td>Romanın ve filmin çıkış olayı: Sarıpınar&#x27;daki hafif sarsıntı.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">Sarıpınar</td><td>Olayın geçtiği kurgusal kasaba; Kula onu canlandırdı.</td><td>doğrulanmış</td><td><a class="src" href="https://tr.wikipedia.org/wiki/Değirmen_(film)" target="_blank" rel="noopener">tr.wikipedia.org</a></td></tr><tr><td class="kw">kaymakam</td><td>Şener Şen&#x27;in rolü: Kaymakam (Halil) Hilmi.</td><td>doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">telgraf</td><td>Abartılı zelzele haberini İstanbul&#x27;a taşıyan araç; romanda kaymakam merkezden hiç telgraf gelmediğini söyler.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">çadır</td><td>Merkezden gelen yardım: para, erzak ve çadır.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">yardım</td><td>Halka ulaşmayan zelzele yardımı; yolsuzluk teması.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">mutasarrıf</td><td>Kaymakamın üstü; romanda Mutasarrıf Hamit Bey, filmde Taner Barlas.</td><td>doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">şehzade</td><td>Şehzade Şemsettin Efendi yabancı gazetecilerle kasabayı ziyarete gelir.</td><td>doğrulanmış (rol listesi + roman)</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">nişan</td><td>Romanın sonunda kaymakama verilen ödül.</td><td>romanda doğrulanmış; filmde doğrulanamadı</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">Nadya</td><td>Kızanlıklı Naciye&#x27;nin filmdeki adı (Serap Aksoy).</td><td>doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">Hurşit</td><td>Kaymakamın jandarması/yaveri (Ali Erkazan).</td><td>doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">Hilaliahmer</td><td>Hilal-i Ahmer (Kızılay&#x27;ın Osmanlı dönemi adı) heyet reisi filmde bir rol.</td><td>rol listesinde doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">bağevi</td><td>Kaymakamın Nadya ile karşılaştığı eğlencenin yeri (film özeti).</td><td>film özetinde doğrulanmış</td><td><a class="src" href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">sinematurk.com</a></td></tr><tr><td class="kw">koruk</td><td>Romanda ziyaretçilere kahve yetmeyince iki kova koruk şerbeti yapılır.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">gazeteci</td><td>Romanda muhabir Rıfat ve Şehzade&#x27;yle gelen Alman/İngiliz gazeteciler.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">kahvehane</td><td>Kasabanın haber ve siyaset merkezi.</td><td>romanda doğrulanmış</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr><tr><td class="kw">değirmen</td><td>Filmin ve romanın adı; anlamı/karşılığı doğrulanamadı.</td><td>yalnızca başlık olarak doğrulanmış</td><td><a class="src" href="https://tr.wikipedia.org/wiki/Değirmen_(film)" target="_blank" rel="noopener">tr.wikipedia.org</a></td></tr><tr><td class="kw">tahsisat</td><td>Kullanıcı önerisi; okunan kaynaklarda geçmiyor.</td><td>doğrulanamadı – kullanmayın ya da &#x27;yardım&#x27; kullanın</td><td><span class="src muted">kaynak yok</span></td></tr><tr><td class="kw">müfettiş</td><td>Kullanıcı önerisi; okunan roman/film kaynaklarında geçmiyor (yalnızca yazarın kendi mesleği &#x27;maarif müfettişi&#x27;).</td><td>filmde doğrulanamadı</td><td><a class="src" href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">dergipark.org.tr</a></td></tr>
+  </table></div>
+</section>
+
+<section id="mekan">
+  <h2>Çekim mekânları <small>Drive klasöründeki 12 mekân</small></h2>
+  <div class="legend">Güven: <span class="badge ok">doğrulanmış</span><span class="badge mid">muhtemel</span><span class="badge low">tahmin</span> · Koordinatlar OpenStreetMap'te açılır.</div>
+  <div class="cards">
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1c3eXCMdy4Wr0elJkEupjUWCHPKDCwFUH.jpg" alt="kasabanın panaroma görüntüleri – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1pska6kGlQVSXiuuUlpGTeu5jbG4M7L2U.jpg" alt="kasabanın panaroma görüntüleri – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#1 · kasabanın panaroma görüntüleri</p>
+    <h3>Kula tarihî kent merkezi (kentsel sit alanı) – tepeden görünüm</h3>
+    <span class="badge mid">muhtemel (Kula&#x27;da çekildiği doğrulanmış; bakış noktası tahmin)</span>
+    <p>Eski Kula&#x27;nın kiremit çatıları; çekim büyük olasılıkla kasabanın kuzey/doğu yamaçlarındaki yüksek bir noktadan yapıldı. Kesin bakış noktası bilinmiyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Jenerik; Sarıpınar kasabasının tanıtımı.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.547&amp;mlon=28.65#map=17/38.547/28.65" target="_blank" rel="noopener">38.54700, 28.65000</a></p>
+    <details><summary>Kula bilgisi (3)</summary><ul class="facts"><li>Kula, Türkiye&#x27;de 18. yüzyıl Osmanlı kent mimarisinin en iyi korunmuş örneklerinden biri sayılır; yaklaşık 3.000 tarihî yapıdan ~1.200&#x27;ü Kula Kentsel Sit Alanı olarak tescillidir. <a class="src" href="https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en" target="_blank" rel="noopener">kulasalihligeopark.com</a></li><li>Kent, Kula Divlit volkan konisinin eteğindedir; evlerde ve sokaklarda bölgenin bazalt ve şist taşları kullanılmıştır. <a class="src" href="https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en" target="_blank" rel="noopener">kulasalihligeopark.com</a></li><li>Kula&#x27;nın rakımı 635 m&#x27;dir. <a class="src" href="https://en.wikipedia.org/wiki/Kula,_Manisa" target="_blank" rel="noopener">en.wikipedia.org</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1BOfcSYrdqyAzGMb7sAfSOisQfgwR58P7.jpg" alt="kahvehane - çarşı – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1kcst5D3qau0U8MHAir2Ctd2EpudKE4Qv.jpg" alt="kahvehane - çarşı – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#2 · kahvehane - çarşı</p>
+    <h3>Tarihî Kula Çarşısı / Arasta – Yunus Emre Caddesi çevresi</h3>
+    <span class="badge mid">muhtemel (çarşı alanı); kahvehane binası tahmin</span>
+    <p>Yayalaştırılmış Yunus Emre Caddesi ve arasta; tarihî dükkânlar. Kahvehanenin hangi bina olduğu bilinmiyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Fesli eşrafın kahvehane toplantıları; zelzele sonrası çare arayışı ve dedikodu.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5461&amp;mlon=28.6461#map=17/38.5461/28.6461" target="_blank" rel="noopener">38.54610, 28.64610</a></p>
+    <details><summary>Kula bilgisi (4)</summary><ul class="facts"><li>Arasta&#x27;da demirciler, kalaycılar, bakırcılar, tenekeciler, semerciler, leblebiciler ve terziler bulunur. <a class="src" href="https://www.milliyet.com.tr/yazarlar/orhan-besikci/kula-6599115" target="_blank" rel="noopener">milliyet.com.tr</a></li><li>Kentsel sit alanında 298 ticari yapı incelenmiştir; başlıca ticari sokaklar Hamdullah Caddesi, Şehit Raşit Uzun Caddesi, Yunus Emre Caddesi ve Beyler Sokak&#x27;tır. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li><li>Evliya Çelebi 1671&#x27;de Kula&#x27;da 24 cami, 3 hamam, 6 han ve 1.200 ev saymıştır. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Çarşı yakınındaki Kurşunlu Cami (OSM konumu 38.54483, 28.64647) ve Sungur Bey Hamamı (38.54683, 28.64695) aynı tarihî dokudadır. <a class="src" href="https://www.openstreetmap.org/search?query=Kur%C5%9Funlu%20Cami%20Kula" target="_blank" rel="noopener">openstreetmap.org</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1wCUxF8PMKw4izmxDBGoxQkKBTlUxeWu6.jpg" alt="okul – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1Yj-qKkLFVR-9xG_hPXp73ZFDi_qqTeJj.jpg" alt="okul – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#3 · okul</p>
+    <h3>Doğrulanamadı – Kula&#x27;daki tarihî okul binalarından biri (Zafer Okulu iç mekânı ya da Sakarya Mektebi olabilir)</h3>
+    <span class="badge low">tahmin</span>
+    <p>Eski sınıf ve kara tahta görülüyor. Kula&#x27;da 19. yüzyılda üç Rum mektebi vardı; Zafer Okulu bunlardan biri. Sakarya Mektebi de Kula&#x27;nın tarihî yapıları arasında sayılıyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Okul müdürü (Oktay Sözbir) ve sınıf sahnesi; içerik doğrulanamadı.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5467&amp;mlon=28.6539#map=17/38.5467/28.6539" target="_blank" rel="noopener">38.54670, 28.65390</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>Osmanlı döneminde kalabalık Rum nüfusu olan Kula&#x27;da 19. yüzyılda üç Rum mektebi vardı; Zafer Okulu bunlardan biridir. <a class="src" href="https://dergipark.org.tr/tr/pub/firatsbed/article/1440036" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Sakarya Mektebi, Kula&#x27;nın tarihî yapıları arasında İsmail Tosun Evi, Şapçılar Evi ve Çınarlar Evi ile birlikte anılır. <a class="src" href="https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula" target="_blank" rel="noopener">yeniasir.com.tr</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1EXslHGC9jjDzx0zefmpFU0ARtBP1IjaI.jpg" alt="kaymakamlık – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1aHuej3Aqe_f706nCvnR3DqC9avNUKmc2.jpg" alt="kaymakamlık – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#4 · kaymakamlık</p>
+    <h3>Lambiyanos Okulu (Eski Zafer Okulu) – eski Rum okulu</h3>
+    <span class="badge ok">doğrulanmış (binanın kaymakamlık olarak kullanıldığı yerel basında yazıyor); koordinat yalnızca mahalle düzeyinde</span>
+    <p>Zaferiye Mahallesi, Kula. Piri Reis Caddesi&#x27;nde dökümhanenin arkasından bir toprak yolla ulaşılır. Rum zengini Damyunus&#x27;un yaptırdığı söylenir; 1989&#x27;da yandı, restorasyonu yarım kaldı. Koordinat mahalle merkezidir, bina noktası değildir.</p>
+    <p class="scene"><strong>Sahne:</strong> Kaymakamlık dairesi: telgraflar, halkın yürüyüşü, final nişan töreni.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5467&amp;mlon=28.6539#map=17/38.5467/28.6539" target="_blank" rel="noopener">38.54670, 28.65390</a></p>
+    <details><summary>Kula bilgisi (3)</summary><ul class="facts"><li>Değirmen&#x27;de kaymakamlık binası olarak kullanılan Lambiyanos Okulu, Halit Refiğ&#x27;in &#x27;Vurun Kahpeye&#x27; filminde Yunan karargâhı olarak kullanıldı. <a class="src" href="https://www.manisamansetgazetesi.com/manisa-haberleri/sener-senin-bu-filmi-manisada-cekilmis/60915" target="_blank" rel="noopener">manisamansetgazetesi.com</a></li><li>Eski Zafer Okulu Zaferiye Mahallesi&#x27;ndedir; Piri Reis Caddesi&#x27;ndeki dökümhanenin arkasından giden toprak yolla ulaşılır. <a class="src" href="https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173" target="_blank" rel="noopener">cnnturk.com</a></li><li>Rum evleri ağırlıkla Zaferiye ve Akgün mahallelerinde, Türk evleri ise Camicedit, Kızılkaya ve Seyitali&#x27;de toplanır. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1kgB9JUHBrntiUeDW8LyHHQemUGRRscxQ.jpg" alt="eski evlerin olduğu mahalle – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1iZCJFCrb9F2Fq22XTZmw69mce5hNUMFZ.jpg" alt="eski evlerin olduğu mahalle – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#5 · eski evlerin olduğu mahalle</p>
+    <h3>Kula eski kent dokusu – Camicedit / Kızılkaya / Seyitali (Türk evleri) ve Zaferiye / Akgün (Rum evleri) mahalleleri</h3>
+    <span class="badge mid">muhtemel (eski kent dokusu); sokak tahmin</span>
+    <p>Dar, dolambaçlı, çıkmazlı sokaklar; yüksek avlu duvarları; kayrak taşı döşeli avlular. Hangi sokakta çekildiği bilinmiyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Atlılar, dar sokaklar, yıkık ev: Şehzade heyeti için kurulan sahte &#x27;deprem harabesi&#x27;.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.544&amp;mlon=28.649#map=17/38.544/28.649" target="_blank" rel="noopener">38.54400, 28.64900</a></p>
+    <details><summary>Kula bilgisi (4)</summary><ul class="facts"><li>Kula evleri genellikle iki katlıdır; avluludur, üst katları sokağa çıkıntılıdır, kiremit örtülüdür ve alçı ile kalem işi süslemeler taşır. <a class="src" href="https://www.trthaber.com/haber/yasam/kula-evlerinin-turizm-elcisi-zabun-hoca-440722.html" target="_blank" rel="noopener">trthaber.com</a></li><li>Zemin katlar karataş ve kayrak taşıyla yığma, üst katlar kerpiç dolgulu ahşap çatkı (hımış) ile yapılmıştır. Erken örneklerde dış sofa, 19. yüzyılda iç ve orta sofa planı görülür. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li><li>&#x27;Sakız tipi&#x27; evlerde giriş merdivenle çıkılan bir nişin içindedir; lentolarda üçgen/yuvarlak alçı motifler ve kimi zaman inşa tarihi bulunur. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li><li>Kapı tokmakları ve halkaları ağırlıkla demirdendir; bu, yerel demircilik geleneğini yansıtır. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1Op6qx4lgbeXx6sdmze3Yl2_rkYdXaG7z.jpg" alt="Ömer beyin evi – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/124bp3e51pTEOx-VJd-bPRXdt0gWoM7c9.jpg" alt="Ömer beyin evi – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#6 · Ömer beyin evi</p>
+    <h3>Doğrulanamadı – eski kentteki tarihî bir Kula konağı</h3>
+    <span class="badge low">tahmin</span>
+    <p>Konak içi, fesli iki adam masa başında. Hangi konak olduğu bilinmiyor. (Vurun Kahpeye&#x27;de Hacı Muhsinler Konağı kullanılmıştı; Değirmen için böyle bir kayıt yok.)</p>
+    <p class="scene"><strong>Sahne:</strong> Tüccar Ömer Bey&#x27;in (Kemal İnci) evi: kaymakamın katıldığı eğlence ve zelzelede hasar gören tek ev.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5455&amp;mlon=28.649#map=17/38.5455/28.649" target="_blank" rel="noopener">38.54550, 28.64900</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>Kula&#x27;nın adı bilinen konakları arasında Zabunoğlu Evi (bugün Anemon Otel), İsmail Tosun Evi, Şapçılar Evi ve Çınarlar Evi (eski Beyazoğlu Evi) vardır. <a class="src" href="https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula" target="_blank" rel="noopener">yeniasir.com.tr</a></li><li>Restore edilen Essanlar Konağı fotoğraf sergisine ev sahipliği yaptı. <a class="src" href="https://www.milliyet.com.tr/yazarlar/orhan-besikci/kula-6599115" target="_blank" rel="noopener">milliyet.com.tr</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1GWEem3H_ipKZEgCmMpP56EsCLw9C3YeW.jpg" alt="Dansözün evi – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1oqbSYsuBc0KD1mCB18JALnqC5ByJb1O4.jpg" alt="Dansözün evi – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#7 · Dansözün evi</p>
+    <h3>Doğrulanamadı – taş duvarlı avlusu olan bir Kula evi</h3>
+    <span class="badge low">tahmin</span>
+    <p>Taş duvarlı avlu, başörtülü kadın. Kula evlerinin arka taraftaki küçük avlusuyla uyumlu.</p>
+    <p class="scene"><strong>Sahne:</strong> Kızanlıklı Naciye / Nadya&#x27;nın (Serap Aksoy) evi; kasabanın kadınları için &#x27;tehlike&#x27; sayılan kadın.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5445&amp;mlon=28.6495#map=17/38.5445/28.6495" target="_blank" rel="noopener">38.54450, 28.64950</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>Kula evlerinde avlu küçüktür, parselin arkasında yer alır ve hemen her evde vardır; dış sofalı planda sofa avluya bakar, merdiven avludan çıkar. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li><li>Avlular genellikle kayrak taşıyla döşelidir. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1L360DzLGRPyTmN3slrjqN8NZLIQzMic9.jpg" alt="kaymakamın evi (kök klasör, 3 dosya) – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/18CgyYdwoVlSAa_JZ-UjAhe1t_U8agOJg.jpg" alt="kaymakamın evi (kök klasör, 3 dosya) – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#8 · kaymakamın evi (kök klasör, 3 dosya)</p>
+    <h3>Doğrulanamadı – cumbalı ahşap bir Kula konağı</h3>
+    <span class="badge low">tahmin</span>
+    <p>Cumbalı (sokağa çıkmalı) ahşap konak. Hangi ev olduğu bilinmiyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Kaymakam Hilmi&#x27;nin evi; eşi (Leyla Özalp), &#x27;yaralı&#x27; kaymakamın ziyaretçileri.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5465&amp;mlon=28.6495#map=17/38.5465/28.6495" target="_blank" rel="noopener">38.54650, 28.64950</a></p>
+    <details><summary>Kula bilgisi (3)</summary><ul class="facts"><li>Zabun Hoca (Hüseyin Zabun), dedesinden kalan tarihî evini kendi imkânıyla restore edip ziyaretçilere açmıştır. <a class="src" href="https://www.trthaber.com/haber/yasam/kula-evlerinin-turizm-elcisi-zabun-hoca-440722.html" target="_blank" rel="noopener">trthaber.com</a></li><li>Pencerelerde ışık ve mahremiyet için kepenk ya da parmaklık, kimilerinde ahşap kafes bulunur. <a class="src" href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">kureansiklopedi.com</a></li><li>Manisa Büyükşehir Belediyesi&#x27;nin projesiyle yaklaşık 891 tarihî evin restore edilmesi planlanıyor (proje durumu güncel değil). <a class="src" href="https://emlakkulisi.com/guncel/manisa-kula-turizm-projeleri/724925" target="_blank" rel="noopener">emlakkulisi.com</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1FPLjvkBU2y5c_27QVw_ACZk1DhUw89md.jpg" alt="çadırların konduğu zelzele meydanı – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1UBkWwBSgh4GuJcnr6Kp6OIEvrPZDLbAW.jpg" alt="çadırların konduğu zelzele meydanı – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#9 · çadırların konduğu zelzele meydanı</p>
+    <h3>Doğrulanamadı – eski kent içinde ya da kenarında açık bir alan</h3>
+    <span class="badge low">tahmin</span>
+    <p>Deprem sonrası çadırlar ve kalabalık. Bugünkü Kula Kent Meydanı (38.54448, 28.64401) yalnızca yaklaşık bir aday; 1985–86&#x27;daki alan bilinmiyor.</p>
+    <p class="scene"><strong>Sahne:</strong> Merkezden gelen yardım çadırlarının kurulduğu meydan; Hilal-i Ahmer heyeti.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.5445&amp;mlon=28.644#map=17/38.5445/28.644" target="_blank" rel="noopener">38.54450, 28.64400</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>AFAD&#x27;ın Kula&#x27;da bir kuvvetli yer hareketi (deprem) ölçüm istasyonu var (OSM, 38.5461, 28.6431). <a class="src" href="https://www.openstreetmap.org/search?query=AFAD%20Kula" target="_blank" rel="noopener">openstreetmap.org</a></li><li>Geopark bölgesinde Kuvaterner&#x27;de yaklaşık 1,1 milyon, 300 bin ve 15 bin yıl önce üç volkanik evre yaşandı. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1gceDpfDfSjejdWDHzpDHXby9H5boc4U_.jpg" alt="dere kenarı (kök, 2 dosya) – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1xUVgCiyyYwgMxQLEW0jc_Bkh9lauuuEJ.jpg" alt="dere kenarı (kök, 2 dosya) – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#10 · dere kenarı (kök, 2 dosya)</p>
+    <h3>Doğrulanamadı – Kula çevresinde bir dere kenarı</h3>
+    <span class="badge low">tahmin</span>
+    <p>Dere kenarında oturan kalabalık eşraf. Kula merkezinde &#x27;Han Deresi&#x27; adlı bir derenin üzerinde yıkık bir taş köprü envanterde geçer; çekimin burada yapıldığı doğrulanamadı.</p>
+    <p class="scene"><strong>Sahne:</strong> Eşrafın dere kenarındaki toplantısı ya da kır eğlencesi; içerik doğrulanamadı.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.547&amp;mlon=28.647#map=17/38.547/28.647" target="_blank" rel="noopener">38.54700, 28.64700</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>Kula&#x27;nın &#x27;çukur çeşme&#x27;leri 10–15 basamakla inilen yeraltı su yapılarıdır; künkleri birbirine bağlıdır ve bakım için insan geçebilecek tüneller vardır. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Bilinen on çukur çeşmeden biri olan Eski Çeşme, Akgün Mahallesi&#x27;ndedir ve 14 basamakla inilir; volkanik köfeke taşı ve tuğla ile yapılmıştır. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/10IXL7dG_aKVXli0w8nyMAewv_3BDPzWy.jpg" alt="köprü (kök, 1 dosya) – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#11 · köprü (kök, 1 dosya)</p>
+    <h3>Aday: Hoca Seyfettin (Seyfeddin) Köprüsü, Gediz Nehri – doğrulanamadı</h3>
+    <span class="badge low">tahmin</span>
+    <p>Taş kemerli köprü, üzerinde atlılar. Kula&#x27;nın kendi sınırlarındaki sağlam taş köprü Hoca Seyfettin Köprüsü&#x27;dür (Kula&#x27;nın ~13 km kuzeyi, Şehitlioğlu Mah.). Filmde bu köprünün kullanıldığına dair kaynak yok.</p>
+    <p class="scene"><strong>Sahne:</strong> Atlı kafilenin (heyet/jandarma) taş köprüden geçişi.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.62734&amp;mlon=28.71453#map=17/38.62734/28.71453" target="_blank" rel="noopener">38.62734, 28.71453</a></p>
+    <details><summary>Kula bilgisi (3)</summary><ul class="facts"><li>Hoca Seyfettin Köprüsü 15.–16. yüzyıllarda Hoca Seyfettin İbni El-Hac Saruhan tarafından yapıldı; 4 kemerlidir (ikisi onarımda kapatıldı), 50 m uzunluğunda, 4 m genişliğindedir. Gediz vadisinin Kula Divlit lavlarıyla daraldığı bir boğazdadır. <a class="src" href="https://kulasalihligeopark.com/hoca-seyfeddin-koprusu?lang=en" target="_blank" rel="noopener">kulasalihligeopark.com</a></li><li>Manisa&#x27;daki 39 tarihî köprünün 3&#x27;ü Kula&#x27;dadır: Palankaya/Eskiköprü (yıkık), Hoca Seyfettin (sağlam, kullanılıyor) ve Deliiniş Çayı üzerindeki Karahasan Köprüsü. <a class="src" href="https://dergipark.org.tr/tr/download/article-file/45759" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>OSM&#x27;de Hoca Seyfettin Köprüsü konumu: 38.62734, 28.71453. <a class="src" href="https://www.openstreetmap.org/search?query=Hoca%20Seyfettin%20K%C3%B6pr%C3%BCs%C3%BC" target="_blank" rel="noopener">openstreetmap.org</a></li></ul></details>
+  </div>
+</article>
+<article class="card">
+  <div class="thumbs"><img loading="lazy" src="img/1hW2uvtB0s-0aSlPhzD6_SFtOGrd70HxS.jpg" alt="istasyon – film karesi" onerror="this.style.display='none'"><img loading="lazy" src="img/1AWHJV_QhNznt3yeKsKjuZ79wwCmt61Xb.jpg" alt="istasyon – film karesi" onerror="this.style.display='none'"></div>
+  <div class="card-body">
+    <p class="folder">#12 · istasyon</p>
+    <h3>Doğrulanamadı – Kula&#x27;da demiryolu yok; buharlı trenli istasyon sahnesi başka bir yerde çekildi</h3>
+    <span class="badge low">tahmin</span>
+    <p>Kula&#x27;ya en yakın İzmir–Uşak–Afyon hattı istasyonları arasında Eşme (Güllübağ) istasyonu (kuş uçuşu ~43 km, OSM 38.3903, 29.1033) ve Salihli sayılabilir. Hiçbir kaynak çekim yerini vermiyor; koordinat yalnızca en yakın aday.</p>
+    <p class="scene"><strong>Sahne:</strong> Muhtemelen Şehzade Şemsettin ve İstanbul heyetinin (yabancı gazetecilerle) trenle gelişi/karşılanması.</p>
+    <p class="coord"><a href="https://www.openstreetmap.org/?mlat=38.3903&amp;mlon=29.1033#map=17/38.3903/29.1033" target="_blank" rel="noopener">38.39030, 29.10330</a></p>
+    <details><summary>Kula bilgisi (2)</summary><ul class="facts"><li>Kula, 1867–1922 arasında Osmanlı&#x27;nın Aydın Vilayeti&#x27;ne bağlıydı. <a class="src" href="https://en.wikipedia.org/wiki/Kula,_Manisa" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Kula otogarı D300 karayolunun hemen yanında, merkezin ~1 km güneybatısındadır (38.5412, 28.6414); kasabaya ulaşım karayoluyladır. <a class="src" href="https://en.wikivoyage.org/wiki/Kula" target="_blank" rel="noopener">en.wikivoyage.org</a></li></ul></details>
+  </div>
+</article>
+  </div>
+</section>
+
+<section id="miras">
+  <h2>Kula'nın kültürel mirası</h2>
+  <ul class="heritage"><li>Kula Volkanik Jeoparkı Eylül 2013&#x27;te UNESCO Küresel Jeoparkı oldu; Türkiye&#x27;nin ilk UNESCO jeoparkıdır. 2020&#x27;de genişletilerek Kula-Salihli Jeoparkı adını aldı. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Strabon &#x27;Geographica&#x27;da bölgeye &#x27;Katakekaumene&#x27; (yanık ülke) adını verdi; Türkçede &#x27;Yanık Yöre&#x27; denir. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Jeoparkta yaklaşık 80 cüruf konisi ve 5 maar vardır; küçük koniler 150 m&#x27;yi geçmez. Alan ~300 km²&#x27;dir. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>1954&#x27;te Çakallar konisi yakınında yol yapımı sırasında 200&#x27;den fazla fosil insan ayak izi bulundu; yaşları için 10–12 bin yıl (Mezolitik) ve Tunç Çağı gibi farklı tahminler var. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Peri bacaları D300/E96 karayolu üzerinde, Yurtbaşı köyü yakınındadır ve yerelde &#x27;Kuladokya&#x27; diye anılır; Kula&#x27;nın ~18 km doğusunda. <a class="src" href="https://en.wikivoyage.org/wiki/Kula" target="_blank" rel="noopener">en.wikivoyage.org</a></li><li>Sarnıç ve Çakırca köylerindeki bazalt sütunları 20 m&#x27;den yüksektir. <a class="src" href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Kula Divlit konisi kasabanın ~5 km kuzeydoğusundadır; seyir noktası ve yürüyüş parkurları vardır. <a class="src" href="https://en.wikivoyage.org/wiki/Kula" target="_blank" rel="noopener">en.wikivoyage.org</a></li><li>Kula halısı (Koula/Kulah olarak da yazılır), İzmir&#x27;in doğusundaki Kula&#x27;da elde dokunan bir yer halısıdır. <a class="src" href="https://www.britannica.com/art/Kula-carpet" target="_blank" rel="noopener">britannica.com</a></li><li>1920 itibarıyla halı dokumacılığı Kula&#x27;nın başlıca sanayisiydi. <a class="src" href="https://en.wikipedia.org/wiki/Kula,_Manisa" target="_blank" rel="noopener">en.wikipedia.org</a></li><li>Kula halıları çoğunlukla seccade boyutundadır; zemini çapraz dolduran küçük çiçek motifleri Kula&#x27;ya özgü sayılır (arama özetinden; tam metin okunmadı). <a class="src" href="https://dergipark.org.tr/en/download/article-file/193473" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Kula&#x27;nın bilinen en eski Türk dönemi sivil yapısı H.758/M.1356-57 tarihli Sungur Bey Kervansarayı&#x27;dır; bugün yalnızca kitabesi kalmıştır. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Günümüze ulaşan tek hamam (&#x27;Yeni Hamam&#x27;), kitabesine göre 1502&#x27;de Mehmet bin Mustafa tarafından Buğday Pazarı Caddesi&#x27;nde yaptırılmıştır; yerel bir kaynak Sungur Bey&#x27;e bağlar ve &#x27;Çin Çin Hamamı&#x27; der. OSM&#x27;de &#x27;Sungur Bey Hamamı&#x27; olarak geçen yapının bu hamam olması muhtemel. <a class="src" href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">dergipark.org.tr</a></li><li>Sungur Bey Hamamı kafeterya ve sergi mekânına dönüştürüldü. <a class="src" href="https://akademikarsiv.cbu.edu.tr/items/b87417f4-6c49-455b-ac11-51266451df8e" target="_blank" rel="noopener">akademikarsiv.cbu.edu.tr</a></li><li>Kurşunlu Cami Camii Cedit Mahallesi&#x27;nde, Ethem Polat Sokak&#x27;tadır (OSM 38.54483, 28.64647). Yapım yılı ve banisi (1496 / Hoca Seyfettin iddiası) birincil kaynakla doğrulanamadı. <a class="src" href="https://www.openstreetmap.org/search?query=Kur%C5%9Funlu%20Cami%20Kula" target="_blank" rel="noopener">openstreetmap.org</a></li><li>Meryem Ana Kilisesi Bey Mahallesi&#x27;nde, Yunus Emre Caddesi&#x27;ndedir (OSM 38.54739, 28.65111). Kula&#x27;da toplam üç kilise vardı. <a class="src" href="https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula" target="_blank" rel="noopener">yeniasir.com.tr</a></li><li>Eski kentte eski Rum cemaatinden kalma Yunanca yazıtlı neoklasik yapılar vardır. <a class="src" href="https://en.wikivoyage.org/wiki/Kula" target="_blank" rel="noopener">en.wikivoyage.org</a></li><li>Kula&#x27;da çekilen diğer yapımlar: Vurun Kahpeye (1973, Hacı Muhsinler Konağı), Tutku (1984, Sandal), Taş Mektep (2013), Muallim (2021), Tulpa (2024). <a class="src" href="https://www.manisakulishaber.com/manisada-cekilen-filmler" target="_blank" rel="noopener">manisakulishaber.com</a></li><li>Emre köyünde Yunus Emre ve Taptuk Emre&#x27;ye atfedilen türbeler vardır. <a class="src" href="https://goturkiye.com/cycling/kula-emre" target="_blank" rel="noopener">goturkiye.com</a></li><li>Kula&#x27;nın Yunanca adı &#x27;Koula&#x27;dır; Germiyanoğlu Süleyman Bey başkentini bir dönem buraya taşımıştır. <a class="src" href="https://en.wikipedia.org/wiki/Kula,_Manisa" target="_blank" rel="noopener">en.wikipedia.org</a></li></ul>
+</section>
+
+<section id="bilinmeyen">
+  <h2>Bilinmeyenler ve doğrulanamayanlar</h2>
+  <div class="panel"><ul class="unknown"><li>Filmin ödülleri (Altın Portakal kaydı yok).</li><li>Kesin süre (95/98/99 dk) ve yapım şirketi (Odak Film / Trafik Film).</li><li>İstasyon, köprü, dere kenarı, zelzele meydanı, Ömer Bey&#x27;in, dansözün ve kaymakamın evinin gerçek yerleri.</li><li>Lambiyanos/Zafer Okulu&#x27;nun bina düzeyinde koordinatı (yalnızca mahalle merkezi biliniyor).</li><li>&#x27;Değirmen&#x27; başlığının anlamı.</li><li>Filmdeki zelzelenin gerçek bir sarsıntı mı yoksa dansla oluşan bir yanılgı mı olduğu (kaynaklar çelişiyor).</li><li>&#x27;tahsisat&#x27; ve &#x27;müfettiş&#x27; sözcüklerinin filmde geçtiği.</li><li>Kurşunlu Cami&#x27;nin yapım yılı ve banisi.</li></ul></div>
+</section>
+
+<section id="kaynakca">
+  <h2>Kaynakça</h2>
+  <ol class="refs"><li><a href="https://tr.wikipedia.org/wiki/Değirmen_(film)" target="_blank" rel="noopener">https://tr.wikipedia.org/wiki/Değirmen_(film)</a></li><li><a href="https://www.sinematurk.com/film/1236-degirmen" target="_blank" rel="noopener">https://www.sinematurk.com/film/1236-degirmen</a></li><li><a href="https://watch.plex.tv/movie/the-windmill" target="_blank" rel="noopener">https://watch.plex.tv/movie/the-windmill</a></li><li><a href="https://www.themoviedb.org/movie/232326" target="_blank" rel="noopener">https://www.themoviedb.org/movie/232326</a></li><li><a href="https://www.imdb.com/title/tt0263257" target="_blank" rel="noopener">https://www.imdb.com/title/tt0263257</a></li><li><a href="https://tr.wikipedia.org/wiki/23._Antalya_Altın_Portakal_Film_Festivali" target="_blank" rel="noopener">https://tr.wikipedia.org/wiki/23._Antalya_Altın_Portakal_Film_Festivali</a></li><li><a href="https://dergipark.org.tr/en/download/article-file/1172415" target="_blank" rel="noopener">https://dergipark.org.tr/en/download/article-file/1172415</a></li><li><a href="https://1000kitap.com/kitap/degirmen--204011" target="_blank" rel="noopener">https://1000kitap.com/kitap/degirmen--204011</a></li><li><a href="https://www.goodreads.com/book/show/13076560" target="_blank" rel="noopener">https://www.goodreads.com/book/show/13076560</a></li><li><a href="https://www.manisamansetgazetesi.com/manisa-haberleri/sener-senin-bu-filmi-manisada-cekilmis/60915" target="_blank" rel="noopener">https://www.manisamansetgazetesi.com/manisa-haberleri/sener-senin-bu-filmi-manisada-cekilmis/60915</a></li><li><a href="https://dailysabah.com/arts/cinema/kula-natural-set-for-costume-dramas-with-ottoman-houses" target="_blank" rel="noopener">https://dailysabah.com/arts/cinema/kula-natural-set-for-costume-dramas-with-ottoman-houses</a></li><li><a href="https://www.manisakulishaber.com/manisada-cekilen-filmler" target="_blank" rel="noopener">https://www.manisakulishaber.com/manisada-cekilen-filmler</a></li><li><a href="https://www.formathaber.com/kula-film-yapimcilarinin-gozde-mekani-oluyor-9659/" target="_blank" rel="noopener">https://www.formathaber.com/kula-film-yapimcilarinin-gozde-mekani-oluyor-9659/</a></li><li><a href="https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173" target="_blank" rel="noopener">https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173</a></li><li><a href="https://dergipark.org.tr/tr/pub/firatsbed/article/1440036" target="_blank" rel="noopener">https://dergipark.org.tr/tr/pub/firatsbed/article/1440036</a></li><li><a href="https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en" target="_blank" rel="noopener">https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en</a></li><li><a href="https://kulasalihligeopark.com/hoca-seyfeddin-koprusu?lang=en" target="_blank" rel="noopener">https://kulasalihligeopark.com/hoca-seyfeddin-koprusu?lang=en</a></li><li><a href="https://en.wikipedia.org/wiki/Kula-Salihli_Geopark" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Kula-Salihli_Geopark</a></li><li><a href="https://en.wikipedia.org/wiki/Kula,_Manisa" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Kula,_Manisa</a></li><li><a href="https://en.wikivoyage.org/wiki/Kula" target="_blank" rel="noopener">https://en.wikivoyage.org/wiki/Kula</a></li><li><a href="https://dergipark.org.tr/en/download/article-file/2152828" target="_blank" rel="noopener">https://dergipark.org.tr/en/download/article-file/2152828</a></li><li><a href="https://dergipark.org.tr/tr/download/article-file/45759" target="_blank" rel="noopener">https://dergipark.org.tr/tr/download/article-file/45759</a></li><li><a href="https://kureansiklopedi.com/detay/kula-houses-671a9" target="_blank" rel="noopener">https://kureansiklopedi.com/detay/kula-houses-671a9</a></li><li><a href="https://www.trthaber.com/haber/yasam/kula-evlerinin-turizm-elcisi-zabun-hoca-440722.html" target="_blank" rel="noopener">https://www.trthaber.com/haber/yasam/kula-evlerinin-turizm-elcisi-zabun-hoca-440722.html</a></li><li><a href="https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula" target="_blank" rel="noopener">https://www.yeniasir.com.tr/sarmasik/2013/10/25/besibiyerde-turizm-kenti-kula</a></li><li><a href="https://www.milliyet.com.tr/yazarlar/orhan-besikci/kula-6599115" target="_blank" rel="noopener">https://www.milliyet.com.tr/yazarlar/orhan-besikci/kula-6599115</a></li><li><a href="https://www.britannica.com/art/Kula-carpet" target="_blank" rel="noopener">https://www.britannica.com/art/Kula-carpet</a></li><li><a href="https://dergipark.org.tr/en/download/article-file/193473" target="_blank" rel="noopener">https://dergipark.org.tr/en/download/article-file/193473</a></li><li><a href="https://akademikarsiv.cbu.edu.tr/items/b87417f4-6c49-455b-ac11-51266451df8e" target="_blank" rel="noopener">https://akademikarsiv.cbu.edu.tr/items/b87417f4-6c49-455b-ac11-51266451df8e</a></li><li><a href="https://emlakkulisi.com/guncel/manisa-kula-turizm-projeleri/724925" target="_blank" rel="noopener">https://emlakkulisi.com/guncel/manisa-kula-turizm-projeleri/724925</a></li><li><a href="https://goturkiye.com/cycling/kula-emre" target="_blank" rel="noopener">https://goturkiye.com/cycling/kula-emre</a></li><li><a href="https://www.openstreetmap.org" target="_blank" rel="noopener">https://www.openstreetmap.org</a></li></ol>
+</section>
+
+<footer>Hazırlayan: Ajan 1 – Film Araştırmacısı · 2026-11-28 · Film kareleri kullanıcının herkese açık Google Drive klasöründen küçük resim olarak yüklenir.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Değirmen QR Kartları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap">
+<!-- QR üretici: qrcode-generator 1.4.4 (UTF-8 bayt modu; TextEncoder ile kodlanır) -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+:root{--paper:#f3e7cf;--card:#fbf4e6;--ink:#2b1d12;--soft:#5f4a35;--accent:#8e2b1c;--gold:#a87a22;--line:#bfa680;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#18120c;--card:#21180f;--ink:#f0e2c6;--soft:#c3ad8b;--accent:#e06a4f;--gold:#d9a648;--line:#5a4632;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#18120c;--card:#21180f;--ink:#f0e2c6;--soft:#c3ad8b;--accent:#e06a4f;--gold:#d9a648;--line:#5a4632;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"Lora",Georgia,serif;overflow-x:hidden}
+.tools{max-width:820px;margin:0 auto;padding:16px}
+.tools h1{font-family:"Playfair Display",serif;font-weight:900;color:var(--accent);margin:0 0 6px}
+.tools p{margin:.3em 0;color:var(--soft);font-size:14px}
+.tools .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tools input{flex:1 1 260px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.tools button{min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--accent);background:var(--accent);color:#fff6e6;font:inherit;font-weight:600;cursor:pointer}
+.warn{border-left:4px solid var(--gold);padding:6px 10px;background:var(--card);font-size:13px;color:var(--ink)}
+.sheet{max-width:820px;margin:0 auto;padding:0 16px 40px;display:grid;gap:16px}
+.card{background:#fbf4e6;color:#2b1d12;border:2px solid #2b1d12;border-radius:10px;padding:14px;display:grid;grid-template-columns:1fr;gap:12px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:6px;border:1px solid #bfa680;border-radius:6px;pointer-events:none}
+.c-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:3px double #bfa680;padding-bottom:6px}
+.brand{font-family:"Playfair Display",serif;font-weight:900;font-size:26px;letter-spacing:.06em;color:#8e2b1c}
+.no{font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;letter-spacing:.12em}
+.c-main{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.qr{background:#fff;padding:8px;border:1px solid #2b1d12;justify-self:center;width:min(100%,62mm)}
+.qr svg,.qr img{display:block;width:100%;height:auto}
+.c-info h2{font-family:"Playfair Display",serif;font-size:24px;margin:0 0 6px;line-height:1.15}
+.how{font-size:14px;margin:0 0 8px}
+.how b{color:#8e2b1c}
+.still{width:100%;max-width:180px;aspect-ratio:4/3;object-fit:cover;filter:sepia(.6) contrast(1.05);border:1px solid #bfa680;display:block;margin:6px 0}
+.place{font-size:12.5px;border-top:1px dashed #bfa680;padding-top:6px;margin-top:6px}
+.place b{font-family:"Courier Prime",monospace;letter-spacing:.06em}
+.foot{font-family:"Courier Prime",monospace;font-size:10.5px;color:#5f4a35;text-align:center}
+@media (min-width:640px){.c-main{grid-template-columns:62mm 1fr}.qr{justify-self:start}}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  body{background:#fff}
+  .tools{display:none}
+  .sheet{max-width:none;padding:0;display:block}
+  .card{height:136mm;margin:0 0 9mm;break-inside:avoid;page-break-inside:avoid;border:2px solid #2b1d12;outline:1px dashed #888;outline-offset:4mm}
+  .card:nth-of-type(2n){break-after:page;page-break-after:always}
+  .c-main{grid-template-columns:70mm 1fr}
+  .qr{width:70mm}
+  .cut{display:block}
+}
+</style>
+</head>
+<body>
+<div class="tools">
+  <h1>Değirmen Hazine Avı · QR kartları</h1>
+  <p>A4'e yazdır (sayfa başına 2 kart, kesikli çizgiden kes). Lamine etmen önerilir. QR'ların içinde <b>düz metin</b> şifreli ipucu vardır; her telefon kamerası çevrimdışı okur.</p>
+  <div class="row">
+    <input id="url" inputmode="url" placeholder="Oyun sayfasının yayın linkini yapıştır (Başlangıç kartı için)">
+    <button id="mk" type="button">Başlangıç QR'ını güncelle</button>
+    <button type="button" onclick="window.print()">Yazdır</button>
+  </div>
+  <p class="warn" id="libwarn" hidden>QR kütüphanesi yüklenemedi (internet bağlantısı gerekir: cdn.jsdelivr.net). Sayfayı çevrimiçiyken yeniden aç.</p>
+  <p class="warn">Yazdırmadan önce her kartı bir telefonla deneme okuması yap: Türkçe karakterler (ğ, ş, ı, İ) doğru görünmeli.</p>
+</div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+"use strict";
+const CARDS = {"startImg": "1pska6kGlQVSXiuuUlpGTeu5jbG4M7L2U", "startPlace": "Buluşma noktasında (ör. seyir noktası girişi ya da organizatör masası), herkesin görebileceği bir panoya.", "cards": [{"no": "DURAK 1/10", "title": "Seyir Noktası", "text": "DEĞİRMEN AVI · Durak 1/10 · Seyir Noktası — Aşağıdaki kiremit çatılar filmin jeneriğinde Sarıpınar kasabası oldu. Filmin (ve romanın) adını '-de' ekiyle tamamla: D_Ğ_RM_N'D_", "img": "1c3eXCMdy4Wr0elJkEupjUWCHPKDCwFUH", "place": "Seyir noktasının korkuluğuna ya da bilgi tabelası direğine, göz hizasında; manzarayı kapatmadan. Lamine edip iki noktadan kelepçe/bantla sabitle (rüzgâr)."}, {"no": "DURAK 2/10", "title": "Dere Kenarı", "text": "DEĞİRMEN AVI · Durak 2/10 · Dere Kenarı — Eşraf dere kenarında hep aynı daireyi konuşuyor: Şener Şen'in Kaymakam Hilmi olarak çalıştığı yer. Şifre: NÇBÖÇNÇÖOKN — Türk alfabesinde (ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ) her harfi 3 harf GERİ kaydır.", "img": "1gceDpfDfSjejdWDHzpDHXby9H5boc4U_", "place": "Dere yatağına inmeden, yol kenarındaki bir aydınlatma ya da tabela direğine; sudan ve araç yolundan uzak, kuru bir noktaya (konum temsilidir)."}, {"no": "DURAK 3/10", "title": "Kaymakamlık (Eski Zafer Okulu)", "text": "DEĞİRMEN AVI · Durak 3/10 · Kaymakamlık — Bu eski Rum okulu (Lambiyanos / Eski Zafer Okulu) filmde kaymakamlık binası ____ kullanıldı. Eksik kelimeyi tersten yazdık: KARALO", "img": "1EXslHGC9jjDzx0zefmpFU0ARtBP1IjaI", "place": "Bina 1989'da yandı, restorasyonu yarım: binaya girme, duvarına yapıştırma. Dökümhane arkasındaki toprak yolun başında bir direğe ya da çite as."}, {"no": "DURAK 4/10", "title": "Dansözün Evi", "text": "DEĞİRMEN AVI · Durak 4/10 · Dansözün Evi — Filmde dekor olarak ______ Kula evlerinden biri, Kızanlıklı Naciye'nin (Nadya) evi oldu. Harfleri karıştırdık: N L A I K L U N A L (10 harf, kasabanın adıyla başlar).", "img": "1GWEem3H_ipKZEgCmMpP56EsCLw9C3YeW", "place": "Özel evlerin kapısına/duvarına değil; sokak başındaki bir elektrik ya da sokak tabelası direğine, ev sahiplerini rahatsız etmeyecek şekilde (konum temsilidir)."}, {"no": "DURAK 5/10", "title": "Eski Evler Mahallesi", "text": "DEĞİRMEN AVI · Durak 5/10 · Eski Evler — Etrafına bak: iki katlı, avlulu, üst katı sokağa çıkıntılı, kiremit örtülü Kula evleri. Filmde Oktay Sözbir'in canlandırdığı müdür nerede çalışır? 18-14-25-15 (Türk alfabesinde sıra: A=1 B=2 C=3 Ç=4 … Z=29)", "img": "1kgB9JUHBrntiUeDW8LyHHQemUGRRscxQ", "place": "Eski Kilise çevresindeki sokak köşesinde bağımsız bir direğe ya da ayaklı panoya; tarihî taş/ahşap cephelere bant yapıştırma."}, {"no": "DURAK 6/10", "title": "Ömer Bey'in Evi", "text": "DEĞİRMEN AVI · Durak 6/10 · Ömer Bey'in Evi — Satır başlarını yukarıdan aşağı oku:\nHafif bir zelzele oldu,\nAncak yalnız Ömer Bey'in evi hasar gördü.\nNaciye de davetteydi;\nGece kaymakam da yaralandı,\nİstanbul'a telgraf gitti.", "img": "1Op6qx4lgbeXx6sdmze3Yl2_rkYdXaG7z", "place": "Tarihî konak cephesine yapıştırma; yakındaki bir sokak direğine ya da izin alınarak bir esnafın vitrinine (içeriden) koy (konum temsilidir)."}, {"no": "DURAK 7/10", "title": "Kaymakamın Evi", "text": "DEĞİRMEN AVI · Durak 7/10 · Kaymakamın Evi — 'Yaralı' kaymakama ziyaretçi akını; romanda kahve yetmeyince koruk şerbeti yapılır. Rebus: 🐘 + M + DE (🐘 = hortumlu hayvanın Türkçe adı, 3 harf)", "img": "1L360DzLGRPyTmN3slrjqN8NZLIQzMic9", "place": "Sungur Bey Hamamı (kafeterya) çevresinde, işletmeden izin alarak giriş yanındaki panoya ya da yakındaki bir direğe (konum temsilidir)."}, {"no": "DURAK 8/10", "title": "Okul", "text": "DEĞİRMEN AVI · Durak 8/10 · Okul — Osmanlı döneminde Kula'da üç Rum mektebi vardı. Kasabanın 'Koula' adı hangi dildendir? Dilin adını '-ca' eki olmadan yaz: Y _ _ _ N", "img": "1wCUxF8PMKw4izmxDBGoxQkKBTlUxeWu6", "place": "Okul bahçesine/binasına girmeden, okulun dışındaki kaldırımda bir direğe; okul kapısının önünden uzak (konum temsilidir)."}, {"no": "DURAK 9/10", "title": "Zelzele Meydanı", "text": "DEĞİRMEN AVI · Durak 9/10 · Zelzele Meydanı — Meydana yardım çadırları kuruldu. Ordunun komuta yerinin adı, iyelik ekiyle: MZĞZĞSZPÖ — Ayna alfabe (iki yönlü): A=Z B=Y C=V Ç=Ü D=U E=T F=Ş G=S Ğ=R H=P I=Ö İ=O J=N K=M L=L", "img": "1FPLjvkBU2y5c_27QVw_ACZk1DhUw89md", "place": "Kent Meydanı'nda bir bankın ya da bilgi panosunun yan yüzüne, oturanları rahatsız etmeden; araç yolundan uzak (konum temsilidir)."}, {"no": "DURAK 10/10", "title": "Kahvehane ve Çarşı", "text": "DEĞİRMEN AVI · Durak 10/10 · Kahvehane — Eşraf kahvede telgraf haberini konuşuyor. Telgrafın dili Mors: --- / .-.. / -.. / ..- (Anahtar: A .- D -.. E . L .-.. M -- O --- R .-. U ..-) Son kelimeyle soru tamam!", "img": "1BOfcSYrdqyAzGMb7sAfSOisQfgwR58P7", "place": "Çarşıdaki bir kahvehanenin içine, işletmeciden izin alarak kasa yanına ya da duvar panosuna (final noktası: oturup soruyu çözmeye uygun)."}]};
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return null;
+  // UTF-8: metni bayt dizisine kendimiz çeviriyoruz (emoji/vekil çiftleri dahil doğru kodlanır)
+  qrcode.stringToBytes = s => Array.from(new TextEncoder().encode(s));
+  const q = qrcode(0, "M");
+  q.addData(text, "Byte");
+  q.make();
+  const wrap = document.createElement("div");
+  wrap.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  return wrap.firstElementChild;
+}
+function card(c) {
+  const a = el("article", "card");
+  const top = el("div", "c-top");
+  top.append(el("div", "brand", "DEĞİRMEN AVI"), el("div", "no", c.no));
+  const main = el("div", "c-main");
+  const qr = el("div", "qr"); qr.dataset.text = c.text;
+  const svg = qrSvg(c.text); if (svg) qr.appendChild(svg);
+  const info = el("div", "c-info");
+  info.appendChild(el("h2", null, c.title));
+  const how = el("p", "how"); how.innerHTML = "<b>Telefon kameranla okut</b>, şifreyi çöz, cevabı <b>Değirmen Hazine Avı</b> sayfasına yaz.";
+  if (c.start) how.innerHTML = "<b>Telefon kameranla okut</b> ve <b>Değirmen Hazine Avı</b> sayfasını aç. Takma adını yaz, 1. durağa yürü!";
+  info.appendChild(how);
+  if (c.img) { const im = new Image(); im.className = "still"; im.alt = "Filmden kare"; im.onerror = () => im.remove(); im.src = "img/" + c.img + ".jpg"; info.appendChild(im); }
+  const pl = el("div", "place"); pl.appendChild(el("b", null, "Kart buraya: ")); pl.appendChild(document.createTextNode(c.place)); info.appendChild(pl);
+  main.append(qr, info);
+  a.append(top, main, el("div", "foot", "Değirmen (1986) · Atıf Yılmaz · Kula / Sarıpınar · Kartı yerinden sökme, başkaları da oynuyor."));
+  return a;
+}
+function startText() { const v = ($("#url").value || "").trim(); return v || "https://kadirefeoruc.github.io/ofilmroute/oyun.html"; }
+function renderAll() {
+  const sh = $("#sheet"); sh.replaceChildren();
+  sh.appendChild(card({ no: "BAŞLANGIÇ", title: "Ava buradan başla", text: startText(), start: true, img: CARDS.startImg, place: CARDS.startPlace }));
+  CARDS.cards.forEach(c => sh.appendChild(card(c)));
+  $("#libwarn").hidden = typeof qrcode === "function";
+}
+try { const v = localStorage.getItem("degirmen-qr-url"); if (v) $("#url").value = v; } catch (e) {}
+$("#mk").addEventListener("click", () => { try { localStorage.setItem("degirmen-qr-url", $("#url").value.trim()); } catch (e) {} renderAll(); });
+$("#url").addEventListener("keydown", e => { if (e.key === "Enter") $("#mk").click(); });
+renderAll();
+</script>
+</body>
+</html>

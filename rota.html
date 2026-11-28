@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Değirmen Film Rotası</title>
+<style>/* Leaflet 1.9.4 CSS (inlined) */
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>
+:root{
+  --bg:#f4ede0; --surface:#fbf7ef; --surface-2:#efe5d3; --ink:#2b2219; --muted:#6f6152;
+  --line:#d9cbb3; --accent:#9a3b1f; --accent-ink:#fff8ef; --route:#9a3b1f;
+  --ok:#2f6b3a; --ok-bg:#dcebd8; --mid:#8a5a00; --mid-bg:#f5e5bf; --rep:#6a4f8a; --rep-bg:#e8def2;
+  --shadow:0 6px 24px rgba(43,34,25,.14); --tile-filter:sepia(.35) saturate(.85) contrast(.97);
+  --radius:14px; --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16120e; --surface:#211b15; --surface-2:#2b241c; --ink:#efe4d2; --muted:#b09f88;
+    --line:#3b3127; --accent:#e08a5f; --accent-ink:#1a120c; --route:#e08a5f;
+    --ok:#9fd3a6; --ok-bg:#1f3524; --mid:#f0c76a; --mid-bg:#3a2e12; --rep:#c9b2ea; --rep-bg:#2e2540;
+    --shadow:0 6px 24px rgba(0,0,0,.5); --tile-filter:invert(1) hue-rotate(180deg) sepia(.35) brightness(.85) contrast(.9);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16120e; --surface:#211b15; --surface-2:#2b241c; --ink:#efe4d2; --muted:#b09f88;
+  --line:#3b3127; --accent:#e08a5f; --accent-ink:#1a120c; --route:#e08a5f;
+  --ok:#9fd3a6; --ok-bg:#1f3524; --mid:#f0c76a; --mid-bg:#3a2e12; --rep:#c9b2ea; --rep-bg:#2e2540;
+  --shadow:0 6px 24px rgba(0,0,0,.5); --tile-filter:invert(1) hue-rotate(180deg) sepia(.35) brightness(.85) contrast(.9);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+.app{display:flex;flex-direction:column;height:100dvh;width:100%}
+header{padding:12px 16px 10px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.brand{flex:1;min-width:0}
+.brand h1{font-family:var(--serif);font-size:1.25rem;margin:0;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.film-strip{width:28px;height:36px;flex:none;border-radius:4px;background:
+  repeating-linear-gradient(to bottom,var(--surface) 0 4px,transparent 4px 9px) left/5px 100% no-repeat,
+  repeating-linear-gradient(to bottom,var(--surface) 0 4px,transparent 4px 9px) right/5px 100% no-repeat,var(--ink)}
+.main{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+#map{flex:1;min-height:0;background:var(--surface-2)}
+.leaflet-tile-pane{filter:var(--tile-filter)}
+.panel{background:var(--surface);border-top:1px solid var(--line);display:flex;flex-direction:column;max-height:46dvh;min-height:0;transition:max-height .25s ease}
+.panel.collapsed{max-height:118px}
+.handle{border:0;background:none;width:100%;padding:8px 0 2px;cursor:pointer;color:var(--muted)}
+.handle span{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.stats{display:flex;gap:8px;padding:6px 16px 8px;flex-wrap:wrap}
+.stat{flex:1;min-width:0;background:var(--surface-2);border-radius:10px;padding:6px 10px}
+.stat b{display:block;font-family:var(--serif);font-size:1.1rem}
+.stat small{color:var(--muted);font-size:.75rem}
+.controls{display:flex;gap:8px;padding:0 16px 10px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn:focus-visible,.stop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list{list-style:none;margin:0;padding:0 16px 16px;overflow-y:auto;min-height:0}
+.list h2{font-family:var(--serif);font-size:.95rem;color:var(--muted);margin:12px 0 6px;font-weight:normal;text-transform:uppercase;letter-spacing:.08em}
+.stop{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid transparent;background:none;color:inherit;font:inherit;padding:8px;border-radius:10px;cursor:pointer}
+.stop:hover{background:var(--surface-2)}
+.stop.active{background:var(--surface-2);border-color:var(--accent)}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem;font-family:var(--serif)}
+.num.bonus{background:var(--rep)}
+.stop-body{min-width:0;flex:1}
+.stop-title{font-weight:600;display:block}
+.stop-meta{color:var(--muted);font-size:.8rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.leg{color:var(--muted);font-size:.78rem;padding:0 0 2px 46px}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;letter-spacing:.02em}
+.g-dogrulanmis{background:var(--ok-bg);color:var(--ok)}
+.g-muhtemel{background:var(--mid-bg);color:var(--mid)}
+.g-temsili{background:var(--rep-bg);color:var(--rep)}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--accent);border:2px solid var(--surface);box-shadow:var(--shadow);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);color:var(--accent-ink);font:700 14px/1 Georgia,serif}
+.pin.bonus{background:var(--rep)}
+.pin.active{outline:3px solid var(--mid);outline-offset:1px}
+.arrow{width:16px;height:16px;display:grid;place-items:center;color:var(--route);font-size:14px;line-height:1;text-shadow:0 0 3px var(--surface)}
+.me{width:16px;height:16px;border-radius:50%;background:#2a7de1;border:3px solid #fff;box-shadow:0 0 0 6px rgba(42,125,225,.25)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.leaflet-popup-content{margin:12px;width:240px!important;max-width:70vw}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pop h3{font-family:var(--serif);margin:6px 0 4px;font-size:1rem}
+.pop .frame{position:relative;border-radius:8px;overflow:hidden;background:#1a140f;aspect-ratio:16/10}
+.pop .frame img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.25)}
+.pop .frame .cap{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#f6ecd9;font-size:.7rem;padding:1px 6px;border-radius:4px}
+.pop .thumbs{display:flex;gap:4px;margin-top:4px}
+.pop .thumbs button{flex:1;height:6px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.pop .thumbs button.on{background:var(--accent)}
+.pop p{margin:6px 0;font-size:.85rem;color:var(--ink)}
+.pop .src{font-size:.72rem;color:var(--muted);word-break:break-all}
+.pop a{color:var(--accent)}
+.pop .dir{display:inline-block;margin-top:4px;font-weight:600}
+.tourbar{position:absolute;left:16px;right:16px;bottom:12px;z-index:800;display:none;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow)}
+.tourbar.on{display:flex}
+.tourbar .lbl{flex:1;min-width:0;text-align:center;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:900;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:999px;font-size:.8rem;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:.92}
+.note{color:var(--muted);font-size:.75rem;margin:10px 0 0}
+@media (min-width:860px){
+  .main{flex-direction:row}
+  .panel{order:-1;width:380px;max-height:none;border-top:0;border-right:1px solid var(--line)}
+  .panel.collapsed{max-height:none}
+  .handle{display:none}
+  .stats{padding-top:12px}
+  .tourbar{left:50%;right:auto;transform:translateX(-50%);width:440px;margin-left:190px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="film-strip" aria-hidden="true"></div>
+    <div class="brand">
+      <h1>Değirmen Film Rotası</h1>
+      <p>Kula, Manisa · yön. Atıf Yılmaz, 1986 · Şener Şen (Kaymakam Hilmi)</p>
+    </div>
+  </header>
+  <div class="main">
+    <div id="map" role="region" aria-label="Rota haritası"></div>
+    <aside class="panel" id="panel">
+      <button class="handle" id="handle" aria-label="Durak listesini aç/kapat"><span></span></button>
+      <div class="stats">
+        <div class="stat"><b id="sDist">–</b><small>yürüyüş mesafesi</small></div>
+        <div class="stat"><b id="sTime">–</b><small>tahmini süre</small></div>
+        <div class="stat"><b id="sStops">–</b><small>durak</small></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="startTour">▶ Turu başlat</button>
+        <button class="btn" id="locate">◎ Konumumu göster</button>
+        <button class="btn" id="fitAll">Tümünü gör</button>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <div class="tourbar" id="tourbar" role="toolbar" aria-label="Tur gezinme">
+      <button class="btn" id="prev" aria-label="Önceki durak">◀</button>
+      <div class="lbl" id="tourLbl"></div>
+      <button class="btn" id="next" aria-label="Sonraki durak">▶</button>
+      <button class="btn" id="endTour" aria-label="Turu bitir">✕</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script type="application/json" id="rota-data">{"baslik": "Değirmen Film Rotası – Kula", "film": "Değirmen (1986), yön. Atıf Yılmaz, senaryo Barış Pirhasan; Reşat Nuri Güntekin'in 'Değirmen' (1944) romanından uyarlama. Şener Şen = Kaymakam Hilmi. Kurgusal kasaba Sarıpınar, 1914.", "kunye": {"yonetmen": "Atıf Yılmaz", "senaryo": "Barış Pirhasan", "uyarlama": "Reşat Nuri Güntekin, Değirmen (roman, 1944)", "basrol": "Şener Şen (Kaymakam Hilmi)", "kurgusal_kasaba": "Sarıpınar", "olay_yili": 1914, "yil": 1986}, "toplam_mesafe_m": 4184, "tahmini_sure_dk": 56, "duraklar": [{"sira": 1, "id": "panorama", "klasor_adi": "kasabanın panaroma görüntüleri", "ad": "Divlit yolu seyir noktası (kasaba panoraması)", "aciklama": "Filmin açılışındaki jenerik panoramaları: tepeden kiremit çatılı Sarıpınar kasabası. Kula'nın kuzeydoğusundaki Divlit volkan konisi yolundaki seyir noktasından tarihi kent dokusu aynı açıdan görülebilir.", "lat": 38.56011, "lon": 28.65916, "guven": "muhtemel", "kaynak": ["https://www.openstreetmap.org/node/10680589766", "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en", "https://www.imdb.com/title/tt0263257/locations"], "gorsel_idler": ["1c3eXCMdy4Wr0elJkEupjUWCHPKDCwFUH", "1pska6kGlQVSXiuuUlpGTeu5jbG4M7L2U", "1wK-2DWUO2ywoFpCS7Ogtz2Q59FI849N3", "18ypaSvAvMzWGJ_B-nmp1qbxaNwCLDf4d"], "sonraki_duraga_m": 1418, "sonraki_duraga_dk": 19}, {"sira": 2, "id": "dere-kenari", "klasor_adi": "dere kenarı", "ad": "Dere kenarı (temsili konum)", "aciklama": "Kasaba eşrafının dere kenarında toplandığı sahne. Gerçek çekim noktası doğrulanamadı (envanterde Kula'da yıkık bir köprüsü olan 'Han Deresi' geçiyor, yeri bilinmiyor); seyir noktasından inişte, Zaferiye üstüne temsili olarak yerleştirildi.", "lat": 38.5508, "lon": 28.6552, "guven": "temsili", "kaynak": ["https://dergipark.org.tr/tr/download/article-file/45759", "https://www.imdb.com/title/tt0263257/locations"], "gorsel_idler": ["1gceDpfDfSjejdWDHzpDHXby9H5boc4U_", "1xUVgCiyyYwgMxQLEW0jc_Bkh9lauuuEJ"], "sonraki_duraga_m": 607, "sonraki_duraga_dk": 8}, {"sira": 3, "id": "kaymakamlik", "klasor_adi": "kaymakamlık", "ad": "Kaymakamlık: Lambiyanos Okulu (Eski Zafer Okulu), Zaferiye", "aciklama": "Filmde kaymakamlık binası olarak eski Rum okulu Lambiyanos Okulu (Eski Zafer Okulu) kullanıldı; aynı bina Halit Refiğ'in 'Vurun Kahpeye' filminde de (Yunan karargâhı olarak) yer aldı. Bina 1989'da yandı, restorasyonu yarım kaldı; bugün film karelerindeki sarı cepheyi görmeyi beklemeyin. Zaferiye Mahallesi'nde, Piri Reis Caddesi'ndeki dökümhanenin arkasından bir toprak yolla ulaşılır. İşaret mahalle merkezindedir, bina noktası değildir.", "lat": 38.54673, "lon": 28.65387, "guven": "bina doğrulanmış, konum yaklaşık", "kaynak": ["https://www.manisamansetgazetesi.com/manisa-haberleri/sener-senin-bu-filmi-manisada-cekilmis/60915", "https://cnnturk.com/turkiye/mahallelinin-yol-tepkisi-636173", "https://www.openstreetmap.org/node/10216497159"], "gorsel_idler": ["1EXslHGC9jjDzx0zefmpFU0ARtBP1IjaI", "1aHuej3Aqe_f706nCvnR3DqC9avNUKmc2", "1nf0YA5800RaZ4rDUDb5noblVRSXRhWcy"], "sonraki_duraga_m": 450, "sonraki_duraga_dk": 6}, {"sira": 4, "id": "dansozun-evi", "klasor_adi": "Dansözün evi", "ad": "Dansözün evi (temsili konum)", "aciklama": "Taş duvarlı avlu ve başörtülü kadın sahnesi. Hangi Kula evi olduğu belirlenemedi; Meryem Ana Kilisesi'ne giden tarihi sokaklarda temsili konum.", "lat": 38.5481, "lon": 28.6503, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/way/210252910", "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"], "gorsel_idler": ["1GWEem3H_ipKZEgCmMpP56EsCLw9C3YeW", "1oqbSYsuBc0KD1mCB18JALnqC5ByJb1O4"], "sonraki_duraga_m": 213, "sonraki_duraga_dk": 3}, {"sira": 5, "id": "eski-evler", "klasor_adi": "eski evlerin olduğu mahalle", "ad": "Tarihi Kula evleri mahallesi (Eski Kilise çevresi)", "aciklama": "Taş ve ahşap Kula evleri, dar sokaklar, atlılar ve yıkık ev sahneleri. Kula'nın koruma altındaki tarihi dokusu (Bey ve Akgün mahalleleri, Eski Kilise çevresi) filmin ana dekorudur; tam sokak doğrulanamadı.", "lat": 38.54921, "lon": 28.64906, "guven": "muhtemel", "kaynak": ["https://www.openstreetmap.org/way/210252904", "https://www.dailysabah.com/arts/cinema/kula-natural-set-for-costume-dramas-with-ottoman-houses", "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"], "gorsel_idler": ["1kgB9JUHBrntiUeDW8LyHHQemUGRRscxQ", "1iZCJFCrb9F2Fq22XTZmw69mce5hNUMFZ", "1U7m5UcBw6z1ye5JVzj0sieYNSUTp1j1U", "1hdrtan6fkDIsDZp_-LQGJaWS0WRz6pbE"], "sonraki_duraga_m": 235, "sonraki_duraga_dk": 3}, {"sira": 6, "id": "omer-bey-evi", "klasor_adi": "Ömer beyin evi", "ad": "Ömer Bey'in evi (temsili konum)", "aciklama": "Konak içi: fesli iki adam masa başında. Çekimin yapıldığı konak belirlenemedi; tarihi evler bölgesinde temsili konum.", "lat": 38.5477, "lon": 28.6483, "guven": "temsili", "kaynak": ["https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"], "gorsel_idler": ["1Op6qx4lgbeXx6sdmze3Yl2_rkYdXaG7z", "124bp3e51pTEOx-VJd-bPRXdt0gWoM7c9"], "sonraki_duraga_m": 197, "sonraki_duraga_dk": 3}, {"sira": 7, "id": "kaymakamin-evi", "klasor_adi": "kaymakamın evi", "ad": "Kaymakamın evi (temsili konum)", "aciklama": "Kaymakam Hilmi'nin (Şener Şen) kaldığı cumbalı ahşap konak. Gerçek konak belirlenemedi; Sungur Bey Hamamı yakınındaki eski dokuda temsili konum.", "lat": 38.547, "lon": 28.6468, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/way/210252911", "https://kulasalihligeopark.com/tarihi-kula-evleri?lang=en"], "gorsel_idler": ["1L360DzLGRPyTmN3slrjqN8NZLIQzMic9", "18CgyYdwoVlSAa_JZ-UjAhe1t_U8agOJg", "1b69XWsmgLH_1Mup6mo8QpSm2uvbIWNia"], "sonraki_duraga_m": 438, "sonraki_duraga_dk": 6}, {"sira": 8, "id": "okul", "klasor_adi": "okul", "ad": "Okul (temsili: Dört Eylül İlkokulu çevresi)", "aciklama": "Eski sınıf ve kara tahta sahnesi, büyük olasılıkla bir iç mekân. Çekim yapılan okul doğrulanamadı (Zafer Okulu'nun iç mekânı ya da Sakarya Mektebi olabilir); işaret merkezdeki Dört Eylül İlkokulu çevresinde temsili konumdur.", "lat": 38.5461, "lon": 28.6431, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/node/9900741565", "https://dergipark.org.tr/tr/pub/firatsbed/article/1440036"], "gorsel_idler": ["1wCUxF8PMKw4izmxDBGoxQkKBTlUxeWu6", "1Yj-qKkLFVR-9xG_hPXp73ZFDi_qqTeJj"], "sonraki_duraga_m": 256, "sonraki_duraga_dk": 3}, {"sira": 9, "id": "zelzele-meydani", "klasor_adi": "çadırların konduğu zelzele meydanı", "ad": "Zelzele meydanı (temsili: Kula Kent Meydanı)", "aciklama": "Deprem sonrası çadırların kurulduğu kalabalık meydan. Bugünkü Kula Kent Meydanı temsili olarak seçildi; asıl çekim alanı doğrulanamadı.", "lat": 38.54448, "lon": 28.64401, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/node/13516512503"], "gorsel_idler": ["1FPLjvkBU2y5c_27QVw_ACZk1DhUw89md", "1UBkWwBSgh4GuJcnr6Kp6OIEvrPZDLbAW"], "sonraki_duraga_m": 370, "sonraki_duraga_dk": 5}, {"sira": 10, "id": "kahvehane-carsi", "klasor_adi": "kahvehane - çarşı", "ad": "Tarihi çarşı ve kahvehaneler (Çarşı Camii çevresi)", "aciklama": "Fesli eşrafın kahvehane sohbetleri ve çarşı sahneleri. Kula'nın tarihi çarşısı Çarşı Camii çevresindedir; turun finali burada: kahvenizi söyleyin, son soru sizi bekliyor.", "lat": 38.546, "lon": 28.64664, "guven": "muhtemel", "kaynak": ["https://www.openstreetmap.org/way/391527850", "https://www.karar.com/sehir-haberleri/kulanin-tarihi-merkezine-yeni-meydan-2065403"], "gorsel_idler": ["1BOfcSYrdqyAzGMb7sAfSOisQfgwR58P7", "1kcst5D3qau0U8MHAir2Ctd2EpudKE4Qv", "1eAHlVjiRq1dYkbm5g_LepNVslsfJQUu_", "1pp3QLaTIpiwOT2Z2ajdYUpmjVGzfYShc"], "sonraki_duraga_m": null, "sonraki_duraga_dk": null}], "bonus_duraklar": [{"id": "kopru", "klasor_adi": "köprü", "ad": "Hoca Seyfettin Köprüsü (araçla bonus, temsili)", "aciklama": "Atlıların geçtiği taş kemer köprü sahnesi için aday. Kula sınırlarındaki tek sağlam tarihi taş köprü, Gediz üzerindeki 15.–16. yy Hoca Seyfettin Köprüsü'dür (Kula'nın kuzeydoğusunda, kuş uçuşu ~11 km, yolla ~13 km; yürüyüş rotası dışında, araçla gidilir). Filmde bu köprünün kullanıldığı doğrulanmadı.", "lat": 38.62734, "lon": 28.71453, "guven": "temsili", "kaynak": ["https://kulasalihligeopark.com/hoca-seyfeddin-koprusu?lang=en", "https://dergipark.org.tr/tr/download/article-file/45759"], "gorsel_idler": ["10IXL7dG_aKVXli0w8nyMAewv_3BDPzWy"], "kula_merkezden_km": 10.7}, {"id": "istasyon-alasehir", "klasor_adi": "istasyon", "ad": "Alaşehir Garı (rota dışı bonus, temsili)", "aciklama": "Buharlı trenli istasyon sahnesi. Kula'da demiryolu yoktur; sahnenin İzmir–Afyon hattındaki bir istasyonda çekildiği varsayılıyor. Alaşehir, Kula'ya en yakın istasyonlardan biridir (~24 km). Doğrulanmadı.", "lat": 38.35774, "lon": 28.51507, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/node/1870300033", "https://www.imdb.com/title/tt0263257/locations"], "gorsel_idler": ["1hW2uvtB0s-0aSlPhzD6_SFtOGrd70HxS", "1AWHJV_QhNznt3yeKsKjuZ79wwCmt61Xb"], "kula_merkezden_km": 24.0}, {"id": "istasyon-esme", "klasor_adi": "istasyon", "ad": "Eşme Garı (alternatif bonus, temsili)", "aciklama": "Aynı hat üzerinde Kula'nın doğusundaki (~33 km) alternatif aday istasyon. Doğrulanmadı.", "lat": 38.39838, "lon": 28.96896, "guven": "temsili", "kaynak": ["https://www.openstreetmap.org/node/1033323504"], "gorsel_idler": ["1hW2uvtB0s-0aSlPhzD6_SFtOGrd70HxS"], "kula_merkezden_km": 32.5}], "not": "Mesafeler kuş uçuşu × 1.3, yürüyüş hızı 75 m/dk. 'temsili' konumlar tahmindir, gerçek çekim noktası doğrulanmamıştır."}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('rota-data').textContent);
+  var stops = DATA.duraklar, bonus = DATA.bonus_duraklar || [];
+  var GUVEN = {dogrulanmis:'Doğrulanmış', 'doğrulanmış':'Doğrulanmış', muhtemel:'Muhtemel', temsili:'Temsili konum'};
+  function gcls(g){g=String(g||'');if(g.indexOf('doğrulanmış')===0||g.indexOf('bina doğrulanmış')===0)return 'g-dogrulanmis';return 'g-'+g;}
+  function glbl(g){return GUVEN[g] || (String(g).charAt(0).toUpperCase()+String(g).slice(1));}
+  function esc(s){return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmtM(m){return m >= 1000 ? (m/1000).toFixed(1).replace('.',',') + ' km' : m + ' m';}
+  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2600);}
+
+  document.getElementById('sDist').textContent = fmtM(DATA.toplam_mesafe_m);
+  document.getElementById('sTime').textContent = '~' + DATA.tahmini_sure_dk + ' dk';
+  document.getElementById('sStops').textContent = stops.length + (bonus.length ? ' + ' + bonus.length : '');
+
+  var map = L.map('map', {zoomControl:true, tap:true, minZoom:9, maxZoom:17, maxBounds:[[38.0,28.0],[39.0,29.5]]}).setView([38.5495, 28.650], 15);
+  L.tileLayer('tiles/{z}/{x}/{y}.png', {
+    minZoom:9, maxZoom:17, maxNativeZoom:17, errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları'
+  }).addTo(map);
+
+  var line = stops.map(function(s){return [s.lat, s.lon];});
+  L.polyline(line, {color:getComputedStyle(document.documentElement).getPropertyValue('--route').trim() || '#9a3b1f', weight:4, opacity:.85, dashArray:'8 8', lineCap:'round'}).addTo(map);
+
+  // yön okları: her bacağın ortasına, yöne göre döndürülmüş ok
+  for (var i=0;i<stops.length-1;i++){
+    var a=stops[i], b=stops[i+1];
+    var mid=[(a.lat+b.lat)/2,(a.lon+b.lon)/2];
+    var ang=Math.atan2((b.lat-a.lat),(b.lon-a.lon)*Math.cos(a.lat*Math.PI/180))*180/Math.PI;
+    L.marker(mid,{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[16,16],iconAnchor:[8,8],
+      html:'<div class="arrow" style="transform:rotate('+(-ang)+'deg)">➤</div>'})}).addTo(map);
+  }
+
+  function thumb(id){return 'img/'+encodeURIComponent(id)+'.jpg';}
+  function popupHtml(s, label){
+    var imgs = s.gorsel_idler || [];
+    var dots = imgs.length > 1 ? '<div class="thumbs">' + imgs.map(function(id,k){return '<button type="button" data-k="'+k+'" class="'+(k===0?'on':'')+'" aria-label="Kare '+(k+1)+'"></button>';}).join('') + '</div>' : '';
+    var leg = s.sonraki_duraga_m ? '<p class="src">Sonraki durağa ≈ '+fmtM(s.sonraki_duraga_m)+' · '+s.sonraki_duraga_dk+' dk yürüyüş</p>' : '';
+    var src = (Array.isArray(s.kaynak)?s.kaynak:[s.kaynak]).filter(Boolean).map(function(u,k){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">kaynak '+(k+1)+'</a>';}).join(' · ');
+    return '<div class="pop" data-id="'+esc(s.id)+'">' +
+      (imgs.length ? '<div class="frame"><img loading="lazy" alt="'+esc(s.klasor_adi)+' – film karesi" src="'+thumb(imgs[0])+'" data-imgs="'+esc(imgs.join(','))+'"><span class="cap">'+esc(label)+' · '+esc(s.klasor_adi)+'</span></div>' + dots : '') +
+      '<h3>'+esc(s.ad)+'</h3>' +
+      '<span class="badge '+gcls(s.guven)+'">'+esc(glbl(s.guven))+'</span>' +
+      '<p>'+esc(s.aciklama)+'</p>' + leg +
+      '<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lon+'&travelmode=walking">Google Haritalar\'da yol tarifi →</a>' +
+      '<p class="src">'+src+'</p></div>';
+  }
+
+  var markers = {}, all = stops.concat(bonus);
+  function addMarker(s, label, isBonus){
+    var m = L.marker([s.lat,s.lon],{title:s.ad, icon:L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30],
+      html:'<div class="pin'+(isBonus?' bonus':'')+'" data-pin="'+esc(s.id)+'"><span>'+esc(label)+'</span></div>'})});
+    m.bindPopup(popupHtml(s,label),{autoPanPadding:[24,24]});
+    m.on('click',function(){setActive(s.id,false);});
+    m.addTo(map); markers[s.id]=m;
+  }
+  stops.forEach(function(s){addMarker(s,String(s.sira),false);});
+  bonus.forEach(function(s,k){addMarker(s,'★',true);});
+
+  map.on('popupopen',function(e){
+    var root=e.popup.getElement(); if(!root) return;
+    var img=root.querySelector('img[data-imgs]'); if(!img) return;
+    var ids=img.getAttribute('data-imgs').split(',');
+    img.onerror=function(){img.style.display='none';};
+    root.querySelectorAll('.thumbs button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var k=+btn.getAttribute('data-k'); img.style.display=''; img.src=thumb(ids[k]);
+        root.querySelectorAll('.thumbs button').forEach(function(b2){b2.classList.toggle('on',b2===btn);});
+      });
+    });
+  });
+
+  // liste
+  var list=document.getElementById('list');
+  var html='<h2>Yürüyüş rotası</h2>';
+  stops.forEach(function(s){
+    html+='<button class="stop" data-id="'+esc(s.id)+'"><span class="num">'+s.sira+'</span><span class="stop-body"><span class="stop-title">'+esc(s.ad)+'</span><span class="stop-meta"><span class="badge '+gcls(s.guven)+'">'+esc(glbl(s.guven))+'</span>'+esc(s.klasor_adi)+'</span></span></button>';
+    if(s.sonraki_duraga_m) html+='<div class="leg">↓ '+fmtM(s.sonraki_duraga_m)+' · ~'+s.sonraki_duraga_dk+' dk</div>';
+  });
+  if(bonus.length){
+    html+='<h2>Rota dışı bonus (araçla)</h2>';
+    bonus.forEach(function(s){
+      html+='<button class="stop" data-id="'+esc(s.id)+'"><span class="num bonus">★</span><span class="stop-body"><span class="stop-title">'+esc(s.ad)+'</span><span class="stop-meta"><span class="badge '+gcls(s.guven)+'">'+esc(glbl(s.guven))+'</span>Kula\'dan ~'+String(s.kula_merkezden_km).replace('.',',')+' km</span></span></button>';
+    });
+  }
+  html+='<p class="note"><b>Künye:</b> '+esc(DATA.film||'')+'</p><p class="note">'+esc(DATA.not||'')+' Film kareleri: herkese açık Google Drive klasörü. Harita: © OpenStreetMap katkıcıları (Kula çevresi ve bölge karoları sayfayla birlikte paketlendi; Kula dışında yakın zoomda harita boş görünebilir).</p>';
+  list.innerHTML=html;
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.stop'); if(!b) return;
+    var id=b.getAttribute('data-id');
+    var idx=stops.findIndex(function(s){return s.id===id;});
+    if(tour.on && idx>=0){tour.i=idx; renderTour();}
+    go(id);
+    if(window.innerWidth<860) panel.classList.add('collapsed');
+  });
+
+  function setActive(id, scroll){
+    document.querySelectorAll('.stop').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-id')===id);});
+    document.querySelectorAll('.pin').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-pin')===id);});
+    if(scroll){var el=list.querySelector('.stop[data-id="'+id+'"]'); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  }
+  function go(id){
+    var s=all.find(function(x){return x.id===id;}); if(!s) return;
+    var isBonus=bonus.indexOf(s)>=0;
+    map.flyTo([s.lat,s.lon], isBonus?11:17, {duration:1.1});
+    map.once('moveend',function(){markers[id].openPopup();});
+    setActive(id,true);
+  }
+  var bounds=L.latLngBounds(line).pad(0.12);
+  function fitAll(){map.closePopup(); map.flyToBounds(bounds,{duration:.8});}
+  map.fitBounds(bounds);
+  document.getElementById('fitAll').onclick=fitAll;
+
+  // tur
+  var tour={on:false,i:0}, bar=document.getElementById('tourbar');
+  function renderTour(){
+    var s=stops[tour.i];
+    document.getElementById('tourLbl').textContent=s.sira+'/'+stops.length+' · '+s.ad;
+    document.getElementById('prev').disabled=tour.i===0;
+    document.getElementById('next').disabled=tour.i===stops.length-1;
+  }
+  document.getElementById('startTour').onclick=function(){
+    tour.on=true; tour.i=0; bar.classList.add('on'); renderTour(); go(stops[0].id);
+    if(window.innerWidth<860) panel.classList.add('collapsed');
+  };
+  document.getElementById('prev').onclick=function(){if(tour.i>0){tour.i--;renderTour();go(stops[tour.i].id);}};
+  document.getElementById('next').onclick=function(){
+    if(tour.i<stops.length-1){tour.i++;renderTour();go(stops[tour.i].id); if(tour.i===stops.length-1) toast('Final durağı: son soru burada!');}
+  };
+  document.getElementById('endTour').onclick=function(){tour.on=false;bar.classList.remove('on');fitAll();};
+  document.addEventListener('keydown',function(e){
+    if(!tour.on) return;
+    if(e.key==='ArrowRight') document.getElementById('next').click();
+    if(e.key==='ArrowLeft') document.getElementById('prev').click();
+    if(e.key==='Escape') document.getElementById('endTour').click();
+  });
+
+  // konum
+  var me=null;
+  document.getElementById('locate').onclick=function(){
+    if(!('geolocation' in navigator)) return;
+    try{
+      navigator.geolocation.getCurrentPosition(function(p){
+        var ll=[p.coords.latitude,p.coords.longitude];
+        if(me) me.setLatLng(ll); else me=L.marker(ll,{icon:L.divIcon({className:'',iconSize:[16,16],iconAnchor:[8,8],html:'<div class="me"></div>'}),title:'Konumunuz'}).addTo(map);
+        map.flyTo(ll,16,{duration:1});
+      },function(){/* izin yok: sessizce geç */},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+    }catch(e){}
+  };
+
+  // alt çekmece
+  var panel=document.getElementById('panel');
+  document.getElementById('handle').onclick=function(){panel.classList.toggle('collapsed'); setTimeout(function(){map.invalidateSize();},280);};
+  window.addEventListener('resize',function(){map.invalidateSize();});
+})();
+</script>
+</body>
+</html>
